@@ -1,6 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
+ 		<PackageReference Include="Microsoft.CodeAnalysis.Analyzer.Testing">
+			<NoWarn>NU1608</NoWarn>
+		</PackageReference>
  		<PackageReference Include="Microsoft.CodeAnalysis.CSharp">
 			<NoWarn>NU1608</NoWarn>
 		</PackageReference>

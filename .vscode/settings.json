@@ -1,3 +1,4 @@
 {
-    "dotnet-test-explorer.testProjectPath":"src/Tests/**/*.csproj"
+    "dotnet-test-explorer.testProjectPath": "src/Tests/**/*.csproj",
+    "todo-tree.ripgrep.ripgrep": "/usr/bin/rg"
 }

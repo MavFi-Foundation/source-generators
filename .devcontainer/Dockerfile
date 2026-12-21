@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/devcontainers/dotnet:1-8.0
+FROM mcr.microsoft.com/devcontainers/dotnet:10.0
 
 RUN set -ex; \
     \
@@ -18,7 +18,8 @@ RUN set -ex; \
         libxrandr2 \
         libgbm1 \
         libxkbcommon0 \
-        libasound2 \ 
+        libasound2t64 \
+        ripgrep \
     ; \
     apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false $fetchDeps; \
     rm -rf /var/lib/apt/lists/*;
