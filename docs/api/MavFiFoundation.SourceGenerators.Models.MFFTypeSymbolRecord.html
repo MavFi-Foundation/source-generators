@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class MFFTypeSymbolRecord | Source Generators | MavFi Foundation </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class MFFTypeSymbolRecord | Source Generators | MavFi Foundation ">
+      
+      <meta name="description" content="Represents a record containing metadata information about a type symbol, including its namespace, name, generic parameters, fully qualified name, constraints, value type status, and collections of its properties, fields, methods, and attributes.">
+      <link rel="icon" href=".././images/appFavicon.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/MavFi-Foundation/source-generators/new/main/apiSpec/new?filename=MavFiFoundation_SourceGenerators_Models_MFFTypeSymbolRecord.md&amp;value=---%0Auid%3A%20MavFiFoundation.SourceGenerators.Models.MFFTypeSymbolRecord%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src=".././images/appLogo.svg" alt="Source Generators">
+            Source Generators
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="MavFiFoundation.SourceGenerators.Models.MFFTypeSymbolRecord">
+
+
+
+  <h1 id="MavFiFoundation_SourceGenerators_Models_MFFTypeSymbolRecord" data-uid="MavFiFoundation.SourceGenerators.Models.MFFTypeSymbolRecord" class="text-break">
+    <span dir="auto">Class MFFTypeSymbolRecord</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators.Shared/Models/MFFTypeSymbolRecord.cs/#L29"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">MavFiFoundation</span>.<a class="xref" href="MavFiFoundation.SourceGenerators.html">SourceGenerators</a>.<a class="xref" href="MavFiFoundation.SourceGenerators.Models.html">Models</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>MavFiFoundation.SourceGenerators.Shared.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Represents a record containing metadata information about a type symbol, including its namespace, name, generic parameters,
+fully qualified name, constraints, value type status, and collections of its properties, fields, methods, and attributes.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public record MFFTypeSymbolRecord : IEquatable&lt;MFFTypeSymbolRecord&gt;</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">MFFTypeSymbolRecord</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iequatable-1">IEquatable</a>&lt;<a class="xref" href="MavFiFoundation.SourceGenerators.Models.MFFTypeSymbolRecord.html">MFFTypeSymbolRecord</a>&gt;</div>
+    </dd>
+  </dl>
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="MavFiFoundation_SourceGenerators_Models_MFFTypeSymbolRecord__ctor_" data-uid="MavFiFoundation.SourceGenerators.Models.MFFTypeSymbolRecord.#ctor*" data-overload></a>
+
+  <h3 id="MavFiFoundation_SourceGenerators_Models_MFFTypeSymbolRecord__ctor_System_String_System_String_System_String_System_String_System_String_System_Boolean_MavFiFoundation_SourceGenerators_EquatableArray_MavFiFoundation_SourceGenerators_Models_MFFTypePropertyRecord__MavFiFoundation_SourceGenerators_EquatableArray_MavFiFoundation_SourceGenerators_Models_MFFTypeFieldRecord__MavFiFoundation_SourceGenerators_EquatableArray_MavFiFoundation_SourceGenerators_Models_MFFTypeMethodRecord__MavFiFoundation_SourceGenerators_EquatableArray_MavFiFoundation_SourceGenerators_Models_MFFAttributeDataRecord__" data-uid="MavFiFoundation.SourceGenerators.Models.MFFTypeSymbolRecord.#ctor(System.String,System.String,System.String,System.String,System.String,System.Boolean,MavFiFoundation.SourceGenerators.EquatableArray{MavFiFoundation.SourceGenerators.Models.MFFTypePropertyRecord},MavFiFoundation.SourceGenerators.EquatableArray{MavFiFoundation.SourceGenerators.Models.MFFTypeFieldRecord},MavFiFoundation.SourceGenerators.EquatableArray{MavFiFoundation.SourceGenerators.Models.MFFTypeMethodRecord},MavFiFoundation.SourceGenerators.EquatableArray{MavFiFoundation.SourceGenerators.Models.MFFAttributeDataRecord})">
+    <span dir="auto">MFFTypeSymbolRecord(string, string, string, string, string, bool, EquatableArray&lt;MFFTypePropertyRecord&gt;, EquatableArray&lt;MFFTypeFieldRecord&gt;, EquatableArray&lt;MFFTypeMethodRecord&gt;, EquatableArray&lt;MFFAttributeDataRecord&gt;)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators.Shared/Models/MFFTypeSymbolRecord.cs/#L29"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Represents a record containing metadata information about a type symbol, including its namespace, name, generic parameters,
+fully qualified name, constraints, value type status, and collections of its properties, fields, methods, and attributes.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MFFTypeSymbolRecord(string ContainingNamespace, string Name, string GenericParameters, string FullyQualifiedName, string Constraints, bool IsValueType, EquatableArray&lt;MFFTypePropertyRecord&gt; Properties, EquatableArray&lt;MFFTypeFieldRecord&gt; Fields, EquatableArray&lt;MFFTypeMethodRecord&gt; Methods, EquatableArray&lt;MFFAttributeDataRecord&gt; Attributes)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>ContainingNamespace</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The namespace that contains the type.</p>
+</dd>
+    <dt><code>Name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The simple name of the type.</p>
+</dd>
+    <dt><code>GenericParameters</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The generic parameters of the type, if any.</p>
+</dd>
+    <dt><code>FullyQualifiedName</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The fully qualified name of the type.</p>
+</dd>
+    <dt><code>Constraints</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The generic constraints applied to the type, if any.</p>
+</dd>
+    <dt><code>IsValueType</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p>Indicates whether the type is a value type.</p>
+</dd>
+    <dt><code>Properties</code> <a class="xref" href="MavFiFoundation.SourceGenerators.EquatableArray-1.html">EquatableArray</a>&lt;<a class="xref" href="MavFiFoundation.SourceGenerators.Models.MFFTypePropertyRecord.html">MFFTypePropertyRecord</a>&gt;</dt>
+    <dd><p>A collection of property records associated with the type.</p>
+</dd>
+    <dt><code>Fields</code> <a class="xref" href="MavFiFoundation.SourceGenerators.EquatableArray-1.html">EquatableArray</a>&lt;<a class="xref" href="MavFiFoundation.SourceGenerators.Models.MFFTypeFieldRecord.html">MFFTypeFieldRecord</a>&gt;</dt>
+    <dd><p>A collection of field records associated with the type.</p>
+</dd>
+    <dt><code>Methods</code> <a class="xref" href="MavFiFoundation.SourceGenerators.EquatableArray-1.html">EquatableArray</a>&lt;<a class="xref" href="MavFiFoundation.SourceGenerators.Models.MFFTypeMethodRecord.html">MFFTypeMethodRecord</a>&gt;</dt>
+    <dd><p>A collection of method records associated with the type.</p>
+</dd>
+    <dt><code>Attributes</code> <a class="xref" href="MavFiFoundation.SourceGenerators.EquatableArray-1.html">EquatableArray</a>&lt;<a class="xref" href="MavFiFoundation.SourceGenerators.Models.MFFAttributeDataRecord.html">MFFAttributeDataRecord</a>&gt;</dt>
+    <dd><p>A collection of attribute records applied to the type.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="MavFiFoundation_SourceGenerators_Models_MFFTypeSymbolRecord_Attributes_" data-uid="MavFiFoundation.SourceGenerators.Models.MFFTypeSymbolRecord.Attributes*" data-overload></a>
+
+  <h3 id="MavFiFoundation_SourceGenerators_Models_MFFTypeSymbolRecord_Attributes" data-uid="MavFiFoundation.SourceGenerators.Models.MFFTypeSymbolRecord.Attributes">
+    <span dir="auto">Attributes</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators.Shared/Models/MFFTypeSymbolRecord.cs/#L40"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>A collection of attribute records applied to the type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public EquatableArray&lt;MFFAttributeDataRecord&gt; Attributes { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MavFiFoundation.SourceGenerators.EquatableArray-1.html">EquatableArray</a>&lt;<a class="xref" href="MavFiFoundation.SourceGenerators.Models.MFFAttributeDataRecord.html">MFFAttributeDataRecord</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MavFiFoundation_SourceGenerators_Models_MFFTypeSymbolRecord_Constraints_" data-uid="MavFiFoundation.SourceGenerators.Models.MFFTypeSymbolRecord.Constraints*" data-overload></a>
+
+  <h3 id="MavFiFoundation_SourceGenerators_Models_MFFTypeSymbolRecord_Constraints" data-uid="MavFiFoundation.SourceGenerators.Models.MFFTypeSymbolRecord.Constraints">
+    <span dir="auto">Constraints</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators.Shared/Models/MFFTypeSymbolRecord.cs/#L35"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The generic constraints applied to the type, if any.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Constraints { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MavFiFoundation_SourceGenerators_Models_MFFTypeSymbolRecord_ContainingNamespace_" data-uid="MavFiFoundation.SourceGenerators.Models.MFFTypeSymbolRecord.ContainingNamespace*" data-overload></a>
+
+  <h3 id="MavFiFoundation_SourceGenerators_Models_MFFTypeSymbolRecord_ContainingNamespace" data-uid="MavFiFoundation.SourceGenerators.Models.MFFTypeSymbolRecord.ContainingNamespace">
+    <span dir="auto">ContainingNamespace</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators.Shared/Models/MFFTypeSymbolRecord.cs/#L31"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The namespace that contains the type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string ContainingNamespace { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MavFiFoundation_SourceGenerators_Models_MFFTypeSymbolRecord_Fields_" data-uid="MavFiFoundation.SourceGenerators.Models.MFFTypeSymbolRecord.Fields*" data-overload></a>
+
+  <h3 id="MavFiFoundation_SourceGenerators_Models_MFFTypeSymbolRecord_Fields" data-uid="MavFiFoundation.SourceGenerators.Models.MFFTypeSymbolRecord.Fields">
+    <span dir="auto">Fields</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators.Shared/Models/MFFTypeSymbolRecord.cs/#L38"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>A collection of field records associated with the type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public EquatableArray&lt;MFFTypeFieldRecord&gt; Fields { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MavFiFoundation.SourceGenerators.EquatableArray-1.html">EquatableArray</a>&lt;<a class="xref" href="MavFiFoundation.SourceGenerators.Models.MFFTypeFieldRecord.html">MFFTypeFieldRecord</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MavFiFoundation_SourceGenerators_Models_MFFTypeSymbolRecord_FullyQualifiedName_" data-uid="MavFiFoundation.SourceGenerators.Models.MFFTypeSymbolRecord.FullyQualifiedName*" data-overload></a>
+
+  <h3 id="MavFiFoundation_SourceGenerators_Models_MFFTypeSymbolRecord_FullyQualifiedName" data-uid="MavFiFoundation.SourceGenerators.Models.MFFTypeSymbolRecord.FullyQualifiedName">
+    <span dir="auto">FullyQualifiedName</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators.Shared/Models/MFFTypeSymbolRecord.cs/#L34"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The fully qualified name of the type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string FullyQualifiedName { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MavFiFoundation_SourceGenerators_Models_MFFTypeSymbolRecord_GenericParameters_" data-uid="MavFiFoundation.SourceGenerators.Models.MFFTypeSymbolRecord.GenericParameters*" data-overload></a>
+
+  <h3 id="MavFiFoundation_SourceGenerators_Models_MFFTypeSymbolRecord_GenericParameters" data-uid="MavFiFoundation.SourceGenerators.Models.MFFTypeSymbolRecord.GenericParameters">
+    <span dir="auto">GenericParameters</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators.Shared/Models/MFFTypeSymbolRecord.cs/#L33"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The generic parameters of the type, if any.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string GenericParameters { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MavFiFoundation_SourceGenerators_Models_MFFTypeSymbolRecord_IsValueType_" data-uid="MavFiFoundation.SourceGenerators.Models.MFFTypeSymbolRecord.IsValueType*" data-overload></a>
+
+  <h3 id="MavFiFoundation_SourceGenerators_Models_MFFTypeSymbolRecord_IsValueType" data-uid="MavFiFoundation.SourceGenerators.Models.MFFTypeSymbolRecord.IsValueType">
+    <span dir="auto">IsValueType</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators.Shared/Models/MFFTypeSymbolRecord.cs/#L36"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Indicates whether the type is a value type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool IsValueType { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MavFiFoundation_SourceGenerators_Models_MFFTypeSymbolRecord_Methods_" data-uid="MavFiFoundation.SourceGenerators.Models.MFFTypeSymbolRecord.Methods*" data-overload></a>
+
+  <h3 id="MavFiFoundation_SourceGenerators_Models_MFFTypeSymbolRecord_Methods" data-uid="MavFiFoundation.SourceGenerators.Models.MFFTypeSymbolRecord.Methods">
+    <span dir="auto">Methods</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators.Shared/Models/MFFTypeSymbolRecord.cs/#L39"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>A collection of method records associated with the type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public EquatableArray&lt;MFFTypeMethodRecord&gt; Methods { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MavFiFoundation.SourceGenerators.EquatableArray-1.html">EquatableArray</a>&lt;<a class="xref" href="MavFiFoundation.SourceGenerators.Models.MFFTypeMethodRecord.html">MFFTypeMethodRecord</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MavFiFoundation_SourceGenerators_Models_MFFTypeSymbolRecord_Name_" data-uid="MavFiFoundation.SourceGenerators.Models.MFFTypeSymbolRecord.Name*" data-overload></a>
+
+  <h3 id="MavFiFoundation_SourceGenerators_Models_MFFTypeSymbolRecord_Name" data-uid="MavFiFoundation.SourceGenerators.Models.MFFTypeSymbolRecord.Name">
+    <span dir="auto">Name</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators.Shared/Models/MFFTypeSymbolRecord.cs/#L32"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The simple name of the type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Name { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="MavFiFoundation_SourceGenerators_Models_MFFTypeSymbolRecord_Properties_" data-uid="MavFiFoundation.SourceGenerators.Models.MFFTypeSymbolRecord.Properties*" data-overload></a>
+
+  <h3 id="MavFiFoundation_SourceGenerators_Models_MFFTypeSymbolRecord_Properties" data-uid="MavFiFoundation.SourceGenerators.Models.MFFTypeSymbolRecord.Properties">
+    <span dir="auto">Properties</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators.Shared/Models/MFFTypeSymbolRecord.cs/#L37"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>A collection of property records associated with the type.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public EquatableArray&lt;MFFTypePropertyRecord&gt; Properties { get; init; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MavFiFoundation.SourceGenerators.EquatableArray-1.html">EquatableArray</a>&lt;<a class="xref" href="MavFiFoundation.SourceGenerators.Models.MFFTypePropertyRecord.html">MFFTypePropertyRecord</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators.Shared/Models/MFFTypeSymbolRecord.cs/#L29" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          @ 2025 MavFi Foundation
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

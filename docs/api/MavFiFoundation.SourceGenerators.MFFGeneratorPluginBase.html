@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class MFFGeneratorPluginBase | Source Generators | MavFi Foundation </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class MFFGeneratorPluginBase | Source Generators | MavFi Foundation ">
+      
+      <meta name="description" content="The base class that all  implementations SHOULD implement.">
+      <link rel="icon" href=".././images/appFavicon.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/MavFi-Foundation/source-generators/new/main/apiSpec/new?filename=MavFiFoundation_SourceGenerators_MFFGeneratorPluginBase.md&amp;value=---%0Auid%3A%20MavFiFoundation.SourceGenerators.MFFGeneratorPluginBase%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src=".././images/appLogo.svg" alt="Source Generators">
+            Source Generators
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="MavFiFoundation.SourceGenerators.MFFGeneratorPluginBase">
+
+
+
+  <h1 id="MavFiFoundation_SourceGenerators_MFFGeneratorPluginBase" data-uid="MavFiFoundation.SourceGenerators.MFFGeneratorPluginBase" class="text-break">
+    <span dir="auto">Class MFFGeneratorPluginBase</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators/MFFGeneratorPluginBase.cs/#L14"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">MavFiFoundation</span>.<a class="xref" href="MavFiFoundation.SourceGenerators.html">SourceGenerators</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>MavFiFoundation.SourceGenerators.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>The base class that all <a class="xref" href="MavFiFoundation.SourceGenerators.IMFFGeneratorPlugin.html">IMFFGeneratorPlugin</a> implementations SHOULD implement.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class MFFGeneratorPluginBase : IMFFGeneratorPlugin</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">MFFGeneratorPluginBase</span></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist implements">
+    <dt>Implements</dt>
+    <dd>
+      <div><a class="xref" href="MavFiFoundation.SourceGenerators.IMFFGeneratorPlugin.html">IMFFGeneratorPlugin</a></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist derived">
+    <dt>Derived</dt>
+    <dd>
+      <div><a class="xref" href="MavFiFoundation.SourceGenerators.Builders.MFFScribanBuilderBase.html">MFFScribanBuilderBase</a></div>
+      <div><a class="xref" href="MavFiFoundation.SourceGenerators.GeneratorTriggers.MFFGeneratorTriggerBase.html">MFFGeneratorTriggerBase</a></div>
+      <div><a class="xref" href="MavFiFoundation.SourceGenerators.ResourceLoaders.MFFResourceLoader.html">MFFResourceLoader</a></div>
+      <div><a class="xref" href="MavFiFoundation.SourceGenerators.TypeLocators.MFFIncludedTypeLocator.html">MFFIncludedTypeLocator</a></div>
+      <div><a class="xref" href="MavFiFoundation.SourceGenerators.TypeLocators.MFFLinqTypeLocatorBase-1.html">MFFLinqTypeLocatorBase&lt;TLocatorInfo&gt;</a></div>
+    </dd>
+  </dl>
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="MavFiFoundation_SourceGenerators_MFFGeneratorPluginBase__ctor_" data-uid="MavFiFoundation.SourceGenerators.MFFGeneratorPluginBase.#ctor*" data-overload></a>
+
+  <h3 id="MavFiFoundation_SourceGenerators_MFFGeneratorPluginBase__ctor_System_String_" data-uid="MavFiFoundation.SourceGenerators.MFFGeneratorPluginBase.#ctor(System.String)">
+    <span dir="auto">MFFGeneratorPluginBase(string)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators/MFFGeneratorPluginBase.cs/#L28"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Constructor for <a class="xref" href="MavFiFoundation.SourceGenerators.MFFGeneratorPluginBase.html">MFFGeneratorPluginBase</a></p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public MFFGeneratorPluginBase(string name)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>name</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The name used to identify the plugin.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="MavFiFoundation_SourceGenerators_MFFGeneratorPluginBase_DiagnosticCategory" data-uid="MavFiFoundation.SourceGenerators.MFFGeneratorPluginBase.DiagnosticCategory">
+    <span dir="auto">DiagnosticCategory</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators/MFFGeneratorPluginBase.cs/#L19"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Default Diagnostic Discription</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected const string DiagnosticCategory = &quot;SourceGeneration&quot;</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="MavFiFoundation_SourceGenerators_MFFGeneratorPluginBase_Name_" data-uid="MavFiFoundation.SourceGenerators.MFFGeneratorPluginBase.Name*" data-overload></a>
+
+  <h3 id="MavFiFoundation_SourceGenerators_MFFGeneratorPluginBase_Name" data-uid="MavFiFoundation.SourceGenerators.MFFGeneratorPluginBase.Name">
+    <span dir="auto">Name</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators/MFFGeneratorPluginBase.cs/#L22"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the name used to identity the plugin.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Name { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="MavFiFoundation_SourceGenerators_MFFGeneratorPluginBase_AddCodeAction_" data-uid="MavFiFoundation.SourceGenerators.MFFGeneratorPluginBase.AddCodeAction*" data-overload></a>
+
+  <h3 id="MavFiFoundation_SourceGenerators_MFFGeneratorPluginBase_AddCodeAction_System_Collections_Generic_IEnumerable_MavFiFoundation_SourceGenerators_MFFCodeAction___MavFiFoundation_SourceGenerators_MFFCodeAction_" data-uid="MavFiFoundation.SourceGenerators.MFFGeneratorPluginBase.AddCodeAction(System.Collections.Generic.IEnumerable{MavFiFoundation.SourceGenerators.MFFCodeAction}@,MavFiFoundation.SourceGenerators.MFFCodeAction)">
+    <span dir="auto">AddCodeAction(ref IEnumerable&lt;MFFCodeAction&gt;?, MFFCodeAction)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators/MFFGeneratorPluginBase.cs/#L95"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds a <a class="xref" href="MavFiFoundation.SourceGenerators.MFFCodeAction.html">MFFCodeAction</a> to the specified collection of code actions.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected void AddCodeAction(ref IEnumerable&lt;MFFCodeAction&gt;? codeActions, MFFCodeAction codeAction)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>codeActions</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="MavFiFoundation.SourceGenerators.MFFCodeAction.html">MFFCodeAction</a>&gt;</dt>
+    <dd><p>A reference to the collection of <a class="xref" href="MavFiFoundation.SourceGenerators.MFFCodeAction.html">MFFCodeAction</a> instances to which the new action will be added.
+If <code>null</code>, a new collection will be created containing the specified <code class="paramref">codeAction</code>.</p>
+</dd>
+    <dt><code>codeAction</code> <a class="xref" href="MavFiFoundation.SourceGenerators.MFFCodeAction.html">MFFCodeAction</a></dt>
+    <dd><p>The <a class="xref" href="MavFiFoundation.SourceGenerators.MFFCodeAction.html">MFFCodeAction</a> to add to the collection.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MavFiFoundation_SourceGenerators_MFFGeneratorPluginBase_AddCodeActions_" data-uid="MavFiFoundation.SourceGenerators.MFFGeneratorPluginBase.AddCodeActions*" data-overload></a>
+
+  <h3 id="MavFiFoundation_SourceGenerators_MFFGeneratorPluginBase_AddCodeActions_System_Collections_Generic_IEnumerable_MavFiFoundation_SourceGenerators_MFFCodeAction___System_Collections_Generic_IEnumerable_MavFiFoundation_SourceGenerators_MFFCodeAction__" data-uid="MavFiFoundation.SourceGenerators.MFFGeneratorPluginBase.AddCodeActions(System.Collections.Generic.IEnumerable{MavFiFoundation.SourceGenerators.MFFCodeAction}@,System.Collections.Generic.IEnumerable{MavFiFoundation.SourceGenerators.MFFCodeAction})">
+    <span dir="auto">AddCodeActions(ref IEnumerable&lt;MFFCodeAction&gt;?, IEnumerable&lt;MFFCodeAction&gt;)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators/MFFGeneratorPluginBase.cs/#L117"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds the specified code actions to the existing collection of code actions.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected void AddCodeActions(ref IEnumerable&lt;MFFCodeAction&gt;? codeActions, IEnumerable&lt;MFFCodeAction&gt; codeActions2Add)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>codeActions</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="MavFiFoundation.SourceGenerators.MFFCodeAction.html">MFFCodeAction</a>&gt;</dt>
+    <dd><p>A reference to the current collection of <a class="xref" href="MavFiFoundation.SourceGenerators.MFFCodeAction.html">MFFCodeAction</a> objects.
+If <code>null</code>, it will be set to <code class="paramref">codeActions2Add</code>.</p>
+</dd>
+    <dt><code>codeActions2Add</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="MavFiFoundation.SourceGenerators.MFFCodeAction.html">MFFCodeAction</a>&gt;</dt>
+    <dd><p>The collection of <a class="xref" href="MavFiFoundation.SourceGenerators.MFFCodeAction.html">MFFCodeAction</a> objects to add to <code class="paramref">codeActions</code>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MavFiFoundation_SourceGenerators_MFFGeneratorPluginBase_AddDiagnostic_" data-uid="MavFiFoundation.SourceGenerators.MFFGeneratorPluginBase.AddDiagnostic*" data-overload></a>
+
+  <h3 id="MavFiFoundation_SourceGenerators_MFFGeneratorPluginBase_AddDiagnostic_System_Collections_Generic_IEnumerable_Microsoft_CodeAnalysis_Diagnostic___Microsoft_CodeAnalysis_Diagnostic_" data-uid="MavFiFoundation.SourceGenerators.MFFGeneratorPluginBase.AddDiagnostic(System.Collections.Generic.IEnumerable{Microsoft.CodeAnalysis.Diagnostic}@,Microsoft.CodeAnalysis.Diagnostic)">
+    <span dir="auto">AddDiagnostic(ref IEnumerable&lt;Diagnostic&gt;?, Diagnostic)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators/MFFGeneratorPluginBase.cs/#L73"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Appends a <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.diagnostic">Diagnostic</a> to an existing <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable&lt;T&gt;</a>
+or creates a new <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable&lt;T&gt;</a> with the provided dianostic.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected void AddDiagnostic(ref IEnumerable&lt;Diagnostic&gt;? diagnostics, Diagnostic diagnostic)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>diagnostics</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.diagnostic">Diagnostic</a>&gt;</dt>
+    <dd><p>The diagnostics to append to.</p>
+</dd>
+    <dt><code>diagnostic</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.diagnostic">Diagnostic</a></dt>
+    <dd><p>The diagnostic to be added.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MavFiFoundation_SourceGenerators_MFFGeneratorPluginBase_AddFixableDiagnosticIds_" data-uid="MavFiFoundation.SourceGenerators.MFFGeneratorPluginBase.AddFixableDiagnosticIds*" data-overload></a>
+
+  <h3 id="MavFiFoundation_SourceGenerators_MFFGeneratorPluginBase_AddFixableDiagnosticIds_System_Collections_Immutable_ImmutableArray_System_String__Builder_" data-uid="MavFiFoundation.SourceGenerators.MFFGeneratorPluginBase.AddFixableDiagnosticIds(System.Collections.Immutable.ImmutableArray{System.String}.Builder)">
+    <span dir="auto">AddFixableDiagnosticIds(Builder)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators/MFFGeneratorPluginBase.cs/#L41"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds the supported code fix diagnotic ids used by code fix implementations.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public virtual void AddFixableDiagnosticIds(ImmutableArray&lt;string&gt;.Builder fixableDiagnosticIdsBuilder)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>fixableDiagnosticIdsBuilder</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.immutable.immutablearray-1">ImmutableArray</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>&gt;.<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.immutable.immutablearray-1.builder">Builder</a></dt>
+    <dd><p>The <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.immutable.immutablearray-1">ImmutableArray&lt;T&gt;.Builder</a>  to add supported code fix diagnostics ids to.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MavFiFoundation_SourceGenerators_MFFGeneratorPluginBase_AddSupportedAnalyzerDiagnostics_" data-uid="MavFiFoundation.SourceGenerators.MFFGeneratorPluginBase.AddSupportedAnalyzerDiagnostics*" data-overload></a>
+
+  <h3 id="MavFiFoundation_SourceGenerators_MFFGeneratorPluginBase_AddSupportedAnalyzerDiagnostics_System_Collections_Immutable_ImmutableArray_Microsoft_CodeAnalysis_DiagnosticDescriptor__Builder_" data-uid="MavFiFoundation.SourceGenerators.MFFGeneratorPluginBase.AddSupportedAnalyzerDiagnostics(System.Collections.Immutable.ImmutableArray{Microsoft.CodeAnalysis.DiagnosticDescriptor}.Builder)">
+    <span dir="auto">AddSupportedAnalyzerDiagnostics(Builder)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators/MFFGeneratorPluginBase.cs/#L34"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Adds the supported diagnotics used by analyzer implementations.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public virtual void AddSupportedAnalyzerDiagnostics(ImmutableArray&lt;DiagnosticDescriptor&gt;.Builder supportedDiagnoticsBuilder)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>supportedDiagnoticsBuilder</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.immutable.immutablearray-1">ImmutableArray</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.diagnosticdescriptor">DiagnosticDescriptor</a>&gt;.<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.immutable.immutablearray-1.builder">Builder</a></dt>
+    <dd><p>The <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.immutable.immutablearray-1">ImmutableArray&lt;T&gt;.Builder</a>  to add supported diagnostics to.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MavFiFoundation_SourceGenerators_MFFGeneratorPluginBase_GetCodeActions_" data-uid="MavFiFoundation.SourceGenerators.MFFGeneratorPluginBase.GetCodeActions*" data-overload></a>
+
+  <h3 id="MavFiFoundation_SourceGenerators_MFFGeneratorPluginBase_GetCodeActions_System_String_Microsoft_CodeAnalysis_SyntaxNode_" data-uid="MavFiFoundation.SourceGenerators.MFFGeneratorPluginBase.GetCodeActions(System.String,Microsoft.CodeAnalysis.SyntaxNode)">
+    <span dir="auto">GetCodeActions(string, SyntaxNode)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators/MFFGeneratorPluginBase.cs/#L60"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Retrieves a collection of <a class="xref" href="MavFiFoundation.SourceGenerators.MFFCodeAction.html">MFFCodeAction</a> instances that provide code fixes or refactorings
+for the specified diagnostic and syntax node.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public virtual IEnumerable&lt;MFFCodeAction&gt;? GetCodeActions(string diagnosticId, SyntaxNode syntaxNode)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>diagnosticId</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The identifier of the diagnostic to address.</p>
+</dd>
+    <dt><code>syntaxNode</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.syntaxnode">SyntaxNode</a></dt>
+    <dd><p>The <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.syntaxnode">SyntaxNode</a> associated with the diagnostic.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="MavFiFoundation.SourceGenerators.MFFCodeAction.html">MFFCodeAction</a>&gt;</dt>
+    <dd><p>An <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable&lt;T&gt;</a> of <a class="xref" href="MavFiFoundation.SourceGenerators.MFFCodeAction.html">MFFCodeAction</a> objects representing available code actions.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MavFiFoundation_SourceGenerators_MFFGeneratorPluginBase_Validate_" data-uid="MavFiFoundation.SourceGenerators.MFFGeneratorPluginBase.Validate*" data-overload></a>
+
+  <h3 id="MavFiFoundation_SourceGenerators_MFFGeneratorPluginBase_Validate_MavFiFoundation_SourceGenerators_MFFAnalysisContext_System_Object_MavFiFoundation_SourceGenerators_Models_MFFGeneratorInfoModel_MavFiFoundation_SourceGenerators_GeneratorTriggers_IMFFGeneratorTrigger_" data-uid="MavFiFoundation.SourceGenerators.MFFGeneratorPluginBase.Validate(MavFiFoundation.SourceGenerators.MFFAnalysisContext,System.Object,MavFiFoundation.SourceGenerators.Models.MFFGeneratorInfoModel,MavFiFoundation.SourceGenerators.GeneratorTriggers.IMFFGeneratorTrigger)">
+    <span dir="auto">Validate(MFFAnalysisContext, object, MFFGeneratorInfoModel, IMFFGeneratorTrigger)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators/MFFGeneratorPluginBase.cs/#L49"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Validates the content of trigger files.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public virtual IEnumerable&lt;Diagnostic&gt;? Validate(MFFAnalysisContext context, object source, MFFGeneratorInfoModel genInfo, IMFFGeneratorTrigger generatorTrigger)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>context</code> <a class="xref" href="MavFiFoundation.SourceGenerators.MFFAnalysisContext.html">MFFAnalysisContext</a></dt>
+    <dd><p>The analysis context.</p>
+</dd>
+    <dt><code>source</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd><p>The <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.isymbol">ISymbol</a> or <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.additionaltext">AdditionalText</a> to be validated.</p>
+</dd>
+    <dt><code>genInfo</code> <a class="xref" href="MavFiFoundation.SourceGenerators.Models.MFFGeneratorInfoModel.html">MFFGeneratorInfoModel</a></dt>
+    <dd><p>The generator configuration to validate.</p>
+</dd>
+    <dt><code>generatorTrigger</code> <a class="xref" href="MavFiFoundation.SourceGenerators.GeneratorTriggers.IMFFGeneratorTrigger.html">IMFFGeneratorTrigger</a></dt>
+    <dd><p>The generator trigger that created <code class="paramref">genInfo</code>.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.diagnostic">Diagnostic</a>&gt;</dt>
+    <dd><p><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable&lt;T&gt;</a> with failed validation or null when no validations failed.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators/MFFGeneratorPluginBase.cs/#L14" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          @ 2025 MavFi Foundation
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

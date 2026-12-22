@@ -2,6 +2,8 @@
 
 An extendable source generator that builds on [Roslyn's](https://github.com/dotnet/roslyn/blob/main/docs/wiki/Roslyn-Overview.md) support for [incremental generators](https://github.com/dotnet/roslyn/blob/main/docs/features/incremental-generators.md).
 
+![MavFi Foundation — SourceGenerators](./docs/images/SourceGenerators.png)
+
 ## Basic functionality
 
 Source generation can be triggered by specifying configuration information using:

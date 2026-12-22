@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class INamedTypeSymbolExtensions | Source Generators | MavFi Foundation </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class INamedTypeSymbolExtensions | Source Generators | MavFi Foundation ">
+      
+      <meta name="description" content="Provides extension methods for  and related Roslyn symbol types, enabling extraction and transformation of type, property, field, method, parameter, and attribute metadata into custom record types for source generation scenarios.">
+      <link rel="icon" href=".././images/appFavicon.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/MavFi-Foundation/source-generators/new/main/apiSpec/new?filename=MavFiFoundation_SourceGenerators_INamedTypeSymbolExtensions.md&amp;value=---%0Auid%3A%20MavFiFoundation.SourceGenerators.INamedTypeSymbolExtensions%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src=".././images/appLogo.svg" alt="Source Generators">
+            Source Generators
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="MavFiFoundation.SourceGenerators.INamedTypeSymbolExtensions">
+
+
+
+  <h1 id="MavFiFoundation_SourceGenerators_INamedTypeSymbolExtensions" data-uid="MavFiFoundation.SourceGenerators.INamedTypeSymbolExtensions" class="text-break">
+    <span dir="auto">Class INamedTypeSymbolExtensions</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators/Extensions/INamedTypeSymbolExtensions.cs/#L24"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">MavFiFoundation</span>.<a class="xref" href="MavFiFoundation.SourceGenerators.html">SourceGenerators</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>MavFiFoundation.SourceGenerators.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Provides extension methods for <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.inamedtypesymbol">INamedTypeSymbol</a> and related Roslyn symbol types,
+enabling extraction and transformation of type, property, field, method, parameter, and attribute metadata
+into custom record types for source generation scenarios.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class INamedTypeSymbolExtensions</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">INamedTypeSymbolExtensions</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="MavFiFoundation_SourceGenerators_INamedTypeSymbolExtensions_GetAttributePropertiesRecord_" data-uid="MavFiFoundation.SourceGenerators.INamedTypeSymbolExtensions.GetAttributePropertiesRecord*" data-overload></a>
+
+  <h3 id="MavFiFoundation_SourceGenerators_INamedTypeSymbolExtensions_GetAttributePropertiesRecord_Microsoft_CodeAnalysis_AttributeData_" data-uid="MavFiFoundation.SourceGenerators.INamedTypeSymbolExtensions.GetAttributePropertiesRecord(Microsoft.CodeAnalysis.AttributeData)">
+    <span dir="auto">GetAttributePropertiesRecord(AttributeData)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators/Extensions/INamedTypeSymbolExtensions.cs/#L331"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Collects all attribute property records for the specified attribute data, including constructor and named arguments.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static EquatableArray&lt;MFFAttributePropertyRecord&gt; GetAttributePropertiesRecord(this AttributeData targetAttribute)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>targetAttribute</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.attributedata">AttributeData</a></dt>
+    <dd><p>The attribute data.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MavFiFoundation.SourceGenerators.EquatableArray-1.html">EquatableArray</a>&lt;<a class="xref" href="MavFiFoundation.SourceGenerators.Models.MFFAttributePropertyRecord.html">MFFAttributePropertyRecord</a>&gt;</dt>
+    <dd><p>An <a class="xref" href="MavFiFoundation.SourceGenerators.EquatableArray-1.html">EquatableArray&lt;T&gt;</a> of attribute property records.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MavFiFoundation_SourceGenerators_INamedTypeSymbolExtensions_GetAttributesRecord_" data-uid="MavFiFoundation.SourceGenerators.INamedTypeSymbolExtensions.GetAttributesRecord*" data-overload></a>
+
+  <h3 id="MavFiFoundation_SourceGenerators_INamedTypeSymbolExtensions_GetAttributesRecord_Microsoft_CodeAnalysis_ISymbol_" data-uid="MavFiFoundation.SourceGenerators.INamedTypeSymbolExtensions.GetAttributesRecord(Microsoft.CodeAnalysis.ISymbol)">
+    <span dir="auto">GetAttributesRecord(ISymbol)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators/Extensions/INamedTypeSymbolExtensions.cs/#L312"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Collects all attribute data records for the specified symbol.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static EquatableArray&lt;MFFAttributeDataRecord&gt; GetAttributesRecord(this ISymbol targetSymbol)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>targetSymbol</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.isymbol">ISymbol</a></dt>
+    <dd><p>The symbol to inspect.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MavFiFoundation.SourceGenerators.EquatableArray-1.html">EquatableArray</a>&lt;<a class="xref" href="MavFiFoundation.SourceGenerators.Models.MFFAttributeDataRecord.html">MFFAttributeDataRecord</a>&gt;</dt>
+    <dd><p>An <a class="xref" href="MavFiFoundation.SourceGenerators.EquatableArray-1.html">EquatableArray&lt;T&gt;</a> of attribute records.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MavFiFoundation_SourceGenerators_INamedTypeSymbolExtensions_GetConstraints_" data-uid="MavFiFoundation.SourceGenerators.INamedTypeSymbolExtensions.GetConstraints*" data-overload></a>
+
+  <h3 id="MavFiFoundation_SourceGenerators_INamedTypeSymbolExtensions_GetConstraints_Microsoft_CodeAnalysis_INamedTypeSymbol_" data-uid="MavFiFoundation.SourceGenerators.INamedTypeSymbolExtensions.GetConstraints(Microsoft.CodeAnalysis.INamedTypeSymbol)">
+    <span dir="auto">GetConstraints(INamedTypeSymbol)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators/Extensions/INamedTypeSymbolExtensions.cs/#L386"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the generic type parameter constraints for the given type symbol, formatted as C# 'where' clauses.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string GetConstraints(this INamedTypeSymbol self)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>self</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.inamedtypesymbol">INamedTypeSymbol</a></dt>
+    <dd><p>The type symbol.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>A string containing the constraints, or an empty string if none.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MavFiFoundation_SourceGenerators_INamedTypeSymbolExtensions_GetGenericParameters_" data-uid="MavFiFoundation.SourceGenerators.INamedTypeSymbolExtensions.GetGenericParameters*" data-overload></a>
+
+  <h3 id="MavFiFoundation_SourceGenerators_INamedTypeSymbolExtensions_GetGenericParameters_Microsoft_CodeAnalysis_INamedTypeSymbol_" data-uid="MavFiFoundation.SourceGenerators.INamedTypeSymbolExtensions.GetGenericParameters(Microsoft.CodeAnalysis.INamedTypeSymbol)">
+    <span dir="auto">GetGenericParameters(INamedTypeSymbol)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators/Extensions/INamedTypeSymbolExtensions.cs/#L34"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the generic parameter list for the given type symbol, formatted as &lt;T1, T2, ...&gt; if any exist, or an empty string otherwise.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static string GetGenericParameters(this INamedTypeSymbol self)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>self</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.inamedtypesymbol">INamedTypeSymbol</a></dt>
+    <dd><p>The type symbol.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>A string representing the generic parameters.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MavFiFoundation_SourceGenerators_INamedTypeSymbolExtensions_GetMethodParametersRecords_" data-uid="MavFiFoundation.SourceGenerators.INamedTypeSymbolExtensions.GetMethodParametersRecords*" data-overload></a>
+
+  <h3 id="MavFiFoundation_SourceGenerators_INamedTypeSymbolExtensions_GetMethodParametersRecords_Microsoft_CodeAnalysis_IMethodSymbol_Microsoft_CodeAnalysis_INamedTypeSymbol_Microsoft_CodeAnalysis_INamedTypeSymbol_" data-uid="MavFiFoundation.SourceGenerators.INamedTypeSymbolExtensions.GetMethodParametersRecords(Microsoft.CodeAnalysis.IMethodSymbol,Microsoft.CodeAnalysis.INamedTypeSymbol,Microsoft.CodeAnalysis.INamedTypeSymbol)">
+    <span dir="auto">GetMethodParametersRecords(IMethodSymbol, INamedTypeSymbol, INamedTypeSymbol)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators/Extensions/INamedTypeSymbolExtensions.cs/#L261"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Collects all parameter records for the given method symbol.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static EquatableArray&lt;MFFParameterRecord&gt; GetMethodParametersRecords(this IMethodSymbol method, INamedTypeSymbol targetType, INamedTypeSymbol self)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>method</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.imethodsymbol">IMethodSymbol</a></dt>
+    <dd><p>The method symbol.</p>
+</dd>
+    <dt><code>targetType</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.inamedtypesymbol">INamedTypeSymbol</a></dt>
+    <dd><p>The declaring type symbol.</p>
+</dd>
+    <dt><code>self</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.inamedtypesymbol">INamedTypeSymbol</a></dt>
+    <dd><p>The root type symbol for context.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MavFiFoundation.SourceGenerators.EquatableArray-1.html">EquatableArray</a>&lt;<a class="xref" href="MavFiFoundation.SourceGenerators.Models.MFFParameterRecord.html">MFFParameterRecord</a>&gt;</dt>
+    <dd><p>An <a class="xref" href="MavFiFoundation.SourceGenerators.EquatableArray-1.html">EquatableArray&lt;T&gt;</a> of parameter records.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MavFiFoundation_SourceGenerators_INamedTypeSymbolExtensions_GetMethodRecord_" data-uid="MavFiFoundation.SourceGenerators.INamedTypeSymbolExtensions.GetMethodRecord*" data-overload></a>
+
+  <h3 id="MavFiFoundation_SourceGenerators_INamedTypeSymbolExtensions_GetMethodRecord_Microsoft_CodeAnalysis_IParameterSymbol_Microsoft_CodeAnalysis_INamedTypeSymbol_Microsoft_CodeAnalysis_INamedTypeSymbol_" data-uid="MavFiFoundation.SourceGenerators.INamedTypeSymbolExtensions.GetMethodRecord(Microsoft.CodeAnalysis.IParameterSymbol,Microsoft.CodeAnalysis.INamedTypeSymbol,Microsoft.CodeAnalysis.INamedTypeSymbol)">
+    <span dir="auto">GetMethodRecord(IParameterSymbol, INamedTypeSymbol, INamedTypeSymbol)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators/Extensions/INamedTypeSymbolExtensions.cs/#L237"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a <a class="xref" href="MavFiFoundation.SourceGenerators.Models.MFFParameterRecord.html">MFFParameterRecord</a> for the specified parameter symbol, including type, accessibility, and attributes.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static MFFParameterRecord GetMethodRecord(this IParameterSymbol parameter, INamedTypeSymbol targetType, INamedTypeSymbol self)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>parameter</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.iparametersymbol">IParameterSymbol</a></dt>
+    <dd><p>The parameter symbol.</p>
+</dd>
+    <dt><code>targetType</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.inamedtypesymbol">INamedTypeSymbol</a></dt>
+    <dd><p>The declaring type symbol.</p>
+</dd>
+    <dt><code>self</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.inamedtypesymbol">INamedTypeSymbol</a></dt>
+    <dd><p>The root type symbol for context.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MavFiFoundation.SourceGenerators.Models.MFFParameterRecord.html">MFFParameterRecord</a></dt>
+    <dd><p>A <a class="xref" href="MavFiFoundation.SourceGenerators.Models.MFFParameterRecord.html">MFFParameterRecord</a> with parameter metadata.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MavFiFoundation_SourceGenerators_INamedTypeSymbolExtensions_GetMFFAccessibility_" data-uid="MavFiFoundation.SourceGenerators.INamedTypeSymbolExtensions.GetMFFAccessibility*" data-overload></a>
+
+  <h3 id="MavFiFoundation_SourceGenerators_INamedTypeSymbolExtensions_GetMFFAccessibility_Microsoft_CodeAnalysis_Accessibility_" data-uid="MavFiFoundation.SourceGenerators.INamedTypeSymbolExtensions.GetMFFAccessibility(Microsoft.CodeAnalysis.Accessibility)">
+    <span dir="auto">GetMFFAccessibility(Accessibility)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators/Extensions/INamedTypeSymbolExtensions.cs/#L43"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Maps a Roslyn <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.accessibility">Accessibility</a> value to a <a class="xref" href="MavFiFoundation.SourceGenerators.Models.MFFAccessibilityType.html">MFFAccessibilityType</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static MFFAccessibilityType GetMFFAccessibility(this Accessibility accessibility)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>accessibility</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.accessibility">Accessibility</a></dt>
+    <dd><p>The accessibility value.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MavFiFoundation.SourceGenerators.Models.MFFAccessibilityType.html">MFFAccessibilityType</a></dt>
+    <dd><p>The corresponding <a class="xref" href="MavFiFoundation.SourceGenerators.Models.MFFAccessibilityType.html">MFFAccessibilityType</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MavFiFoundation_SourceGenerators_INamedTypeSymbolExtensions_GetTypeFieldRecord_" data-uid="MavFiFoundation.SourceGenerators.INamedTypeSymbolExtensions.GetTypeFieldRecord*" data-overload></a>
+
+  <h3 id="MavFiFoundation_SourceGenerators_INamedTypeSymbolExtensions_GetTypeFieldRecord_Microsoft_CodeAnalysis_IFieldSymbol_Microsoft_CodeAnalysis_INamedTypeSymbol_Microsoft_CodeAnalysis_INamedTypeSymbol_" data-uid="MavFiFoundation.SourceGenerators.INamedTypeSymbolExtensions.GetTypeFieldRecord(Microsoft.CodeAnalysis.IFieldSymbol,Microsoft.CodeAnalysis.INamedTypeSymbol,Microsoft.CodeAnalysis.INamedTypeSymbol)">
+    <span dir="auto">GetTypeFieldRecord(IFieldSymbol, INamedTypeSymbol, INamedTypeSymbol)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators/Extensions/INamedTypeSymbolExtensions.cs/#L146"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a <a class="xref" href="MavFiFoundation.SourceGenerators.Models.MFFTypeFieldRecord.html">MFFTypeFieldRecord</a> for the specified field symbol, including type, accessibility, and attributes.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static MFFTypeFieldRecord GetTypeFieldRecord(this IFieldSymbol field, INamedTypeSymbol targetType, INamedTypeSymbol self)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>field</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.ifieldsymbol">IFieldSymbol</a></dt>
+    <dd><p>The field symbol.</p>
+</dd>
+    <dt><code>targetType</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.inamedtypesymbol">INamedTypeSymbol</a></dt>
+    <dd><p>The declaring type symbol.</p>
+</dd>
+    <dt><code>self</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.inamedtypesymbol">INamedTypeSymbol</a></dt>
+    <dd><p>The root type symbol for context.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MavFiFoundation.SourceGenerators.Models.MFFTypeFieldRecord.html">MFFTypeFieldRecord</a></dt>
+    <dd><p>A <a class="xref" href="MavFiFoundation.SourceGenerators.Models.MFFTypeFieldRecord.html">MFFTypeFieldRecord</a> with field metadata.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MavFiFoundation_SourceGenerators_INamedTypeSymbolExtensions_GetTypeFieldRecords_" data-uid="MavFiFoundation.SourceGenerators.INamedTypeSymbolExtensions.GetTypeFieldRecords*" data-overload></a>
+
+  <h3 id="MavFiFoundation_SourceGenerators_INamedTypeSymbolExtensions_GetTypeFieldRecords_Microsoft_CodeAnalysis_INamedTypeSymbol_" data-uid="MavFiFoundation.SourceGenerators.INamedTypeSymbolExtensions.GetTypeFieldRecords(Microsoft.CodeAnalysis.INamedTypeSymbol)">
+    <span dir="auto">GetTypeFieldRecords(INamedTypeSymbol)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators/Extensions/INamedTypeSymbolExtensions.cs/#L168"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Collects all field records for the given type symbol and its base types, excluding compiler-generated backing fields.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static EquatableArray&lt;MFFTypeFieldRecord&gt; GetTypeFieldRecords(this INamedTypeSymbol self)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>self</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.inamedtypesymbol">INamedTypeSymbol</a></dt>
+    <dd><p>The type symbol.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MavFiFoundation.SourceGenerators.EquatableArray-1.html">EquatableArray</a>&lt;<a class="xref" href="MavFiFoundation.SourceGenerators.Models.MFFTypeFieldRecord.html">MFFTypeFieldRecord</a>&gt;</dt>
+    <dd><p>An <a class="xref" href="MavFiFoundation.SourceGenerators.EquatableArray-1.html">EquatableArray&lt;T&gt;</a> of field records.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MavFiFoundation_SourceGenerators_INamedTypeSymbolExtensions_GetTypeMethodRecord_" data-uid="MavFiFoundation.SourceGenerators.INamedTypeSymbolExtensions.GetTypeMethodRecord*" data-overload></a>
+
+  <h3 id="MavFiFoundation_SourceGenerators_INamedTypeSymbolExtensions_GetTypeMethodRecord_Microsoft_CodeAnalysis_IMethodSymbol_Microsoft_CodeAnalysis_INamedTypeSymbol_Microsoft_CodeAnalysis_INamedTypeSymbol_" data-uid="MavFiFoundation.SourceGenerators.INamedTypeSymbolExtensions.GetTypeMethodRecord(Microsoft.CodeAnalysis.IMethodSymbol,Microsoft.CodeAnalysis.INamedTypeSymbol,Microsoft.CodeAnalysis.INamedTypeSymbol)">
+    <span dir="auto">GetTypeMethodRecord(IMethodSymbol, INamedTypeSymbol, INamedTypeSymbol)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators/Extensions/INamedTypeSymbolExtensions.cs/#L191"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a <a class="xref" href="MavFiFoundation.SourceGenerators.Models.MFFTypeMethodRecord.html">MFFTypeMethodRecord</a> for the specified method symbol, including return type, parameters, accessibility, and attributes.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static MFFTypeMethodRecord GetTypeMethodRecord(this IMethodSymbol method, INamedTypeSymbol targetType, INamedTypeSymbol self)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>method</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.imethodsymbol">IMethodSymbol</a></dt>
+    <dd><p>The method symbol.</p>
+</dd>
+    <dt><code>targetType</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.inamedtypesymbol">INamedTypeSymbol</a></dt>
+    <dd><p>The declaring type symbol.</p>
+</dd>
+    <dt><code>self</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.inamedtypesymbol">INamedTypeSymbol</a></dt>
+    <dd><p>The root type symbol for context.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MavFiFoundation.SourceGenerators.Models.MFFTypeMethodRecord.html">MFFTypeMethodRecord</a></dt>
+    <dd><p>A <a class="xref" href="MavFiFoundation.SourceGenerators.Models.MFFTypeMethodRecord.html">MFFTypeMethodRecord</a> with method metadata.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MavFiFoundation_SourceGenerators_INamedTypeSymbolExtensions_GetTypeMethodRecords_" data-uid="MavFiFoundation.SourceGenerators.INamedTypeSymbolExtensions.GetTypeMethodRecords*" data-overload></a>
+
+  <h3 id="MavFiFoundation_SourceGenerators_INamedTypeSymbolExtensions_GetTypeMethodRecords_Microsoft_CodeAnalysis_INamedTypeSymbol_" data-uid="MavFiFoundation.SourceGenerators.INamedTypeSymbolExtensions.GetTypeMethodRecords(Microsoft.CodeAnalysis.INamedTypeSymbol)">
+    <span dir="auto">GetTypeMethodRecords(INamedTypeSymbol)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators/Extensions/INamedTypeSymbolExtensions.cs/#L214"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Collects all method records for the given type symbol and its base types, excluding property accessors.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static EquatableArray&lt;MFFTypeMethodRecord&gt; GetTypeMethodRecords(this INamedTypeSymbol self)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>self</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.inamedtypesymbol">INamedTypeSymbol</a></dt>
+    <dd><p>The type symbol.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MavFiFoundation.SourceGenerators.EquatableArray-1.html">EquatableArray</a>&lt;<a class="xref" href="MavFiFoundation.SourceGenerators.Models.MFFTypeMethodRecord.html">MFFTypeMethodRecord</a>&gt;</dt>
+    <dd><p>An <a class="xref" href="MavFiFoundation.SourceGenerators.EquatableArray-1.html">EquatableArray&lt;T&gt;</a> of method records.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MavFiFoundation_SourceGenerators_INamedTypeSymbolExtensions_GetTypePropertyRecord_" data-uid="MavFiFoundation.SourceGenerators.INamedTypeSymbolExtensions.GetTypePropertyRecord*" data-overload></a>
+
+  <h3 id="MavFiFoundation_SourceGenerators_INamedTypeSymbolExtensions_GetTypePropertyRecord_Microsoft_CodeAnalysis_IPropertySymbol_Microsoft_CodeAnalysis_INamedTypeSymbol_Microsoft_CodeAnalysis_INamedTypeSymbol_" data-uid="MavFiFoundation.SourceGenerators.INamedTypeSymbolExtensions.GetTypePropertyRecord(Microsoft.CodeAnalysis.IPropertySymbol,Microsoft.CodeAnalysis.INamedTypeSymbol,Microsoft.CodeAnalysis.INamedTypeSymbol)">
+    <span dir="auto">GetTypePropertyRecord(IPropertySymbol, INamedTypeSymbol, INamedTypeSymbol)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators/Extensions/INamedTypeSymbolExtensions.cs/#L99"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a <a class="xref" href="MavFiFoundation.SourceGenerators.Models.MFFTypePropertyRecord.html">MFFTypePropertyRecord</a> for the specified property symbol, including type, accessibility, and attributes.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static MFFTypePropertyRecord GetTypePropertyRecord(this IPropertySymbol property, INamedTypeSymbol targetType, INamedTypeSymbol self)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>property</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.ipropertysymbol">IPropertySymbol</a></dt>
+    <dd><p>The property symbol.</p>
+</dd>
+    <dt><code>targetType</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.inamedtypesymbol">INamedTypeSymbol</a></dt>
+    <dd><p>The declaring type symbol.</p>
+</dd>
+    <dt><code>self</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.inamedtypesymbol">INamedTypeSymbol</a></dt>
+    <dd><p>The root type symbol for context.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MavFiFoundation.SourceGenerators.Models.MFFTypePropertyRecord.html">MFFTypePropertyRecord</a></dt>
+    <dd><p>A <a class="xref" href="MavFiFoundation.SourceGenerators.Models.MFFTypePropertyRecord.html">MFFTypePropertyRecord</a> with property metadata.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MavFiFoundation_SourceGenerators_INamedTypeSymbolExtensions_GetTypePropertyRecords_" data-uid="MavFiFoundation.SourceGenerators.INamedTypeSymbolExtensions.GetTypePropertyRecords*" data-overload></a>
+
+  <h3 id="MavFiFoundation_SourceGenerators_INamedTypeSymbolExtensions_GetTypePropertyRecords_Microsoft_CodeAnalysis_INamedTypeSymbol_" data-uid="MavFiFoundation.SourceGenerators.INamedTypeSymbolExtensions.GetTypePropertyRecords(Microsoft.CodeAnalysis.INamedTypeSymbol)">
+    <span dir="auto">GetTypePropertyRecords(INamedTypeSymbol)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators/Extensions/INamedTypeSymbolExtensions.cs/#L123"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Collects all property records for the given type symbol and its base types.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static EquatableArray&lt;MFFTypePropertyRecord&gt; GetTypePropertyRecords(this INamedTypeSymbol self)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>self</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.inamedtypesymbol">INamedTypeSymbol</a></dt>
+    <dd><p>The type symbol.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MavFiFoundation.SourceGenerators.EquatableArray-1.html">EquatableArray</a>&lt;<a class="xref" href="MavFiFoundation.SourceGenerators.Models.MFFTypePropertyRecord.html">MFFTypePropertyRecord</a>&gt;</dt>
+    <dd><p>An <a class="xref" href="MavFiFoundation.SourceGenerators.EquatableArray-1.html">EquatableArray&lt;T&gt;</a> of property records.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MavFiFoundation_SourceGenerators_INamedTypeSymbolExtensions_GetTypeSymbolRecord_" data-uid="MavFiFoundation.SourceGenerators.INamedTypeSymbolExtensions.GetTypeSymbolRecord*" data-overload></a>
+
+  <h3 id="MavFiFoundation_SourceGenerators_INamedTypeSymbolExtensions_GetTypeSymbolRecord_Microsoft_CodeAnalysis_INamedTypeSymbol_" data-uid="MavFiFoundation.SourceGenerators.INamedTypeSymbolExtensions.GetTypeSymbolRecord(Microsoft.CodeAnalysis.INamedTypeSymbol)">
+    <span dir="auto">GetTypeSymbolRecord(INamedTypeSymbol)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators/Extensions/INamedTypeSymbolExtensions.cs/#L72"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates a <a class="xref" href="MavFiFoundation.SourceGenerators.Models.MFFTypeSymbolRecord.html">MFFTypeSymbolRecord</a> representing the given type symbol, including its properties, fields, methods, and attributes.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static MFFTypeSymbolRecord GetTypeSymbolRecord(this INamedTypeSymbol self)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>self</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.inamedtypesymbol">INamedTypeSymbol</a></dt>
+    <dd><p>The type symbol.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="MavFiFoundation.SourceGenerators.Models.MFFTypeSymbolRecord.html">MFFTypeSymbolRecord</a></dt>
+    <dd><p>A <a class="xref" href="MavFiFoundation.SourceGenerators.Models.MFFTypeSymbolRecord.html">MFFTypeSymbolRecord</a> with extracted metadata.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="MavFiFoundation_SourceGenerators_INamedTypeSymbolExtensions_GetValue_" data-uid="MavFiFoundation.SourceGenerators.INamedTypeSymbolExtensions.GetValue*" data-overload></a>
+
+  <h3 id="MavFiFoundation_SourceGenerators_INamedTypeSymbolExtensions_GetValue_Microsoft_CodeAnalysis_TypedConstant_" data-uid="MavFiFoundation.SourceGenerators.INamedTypeSymbolExtensions.GetValue(Microsoft.CodeAnalysis.TypedConstant)">
+    <span dir="auto">GetValue(TypedConstant)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators/Extensions/INamedTypeSymbolExtensions.cs/#L361"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the value of a <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.typedconstant">TypedConstant</a>, handling arrays and single values.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static object? GetValue(this TypedConstant typedConstant)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>typedConstant</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/microsoft.codeanalysis.typedconstant">TypedConstant</a></dt>
+    <dd><p>The typed constant.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></dt>
+    <dd><p>The value as an object, or an array of objects if the constant is an array.</p>
+</dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/MavFi-Foundation/source-generators/blob/main/src/MavFiFoundation.SourceGenerators/Extensions/INamedTypeSymbolExtensions.cs/#L24" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          @ 2025 MavFi Foundation
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
