@@ -6,4 +6,4 @@ xUnit-specific test data and serialization helpers for testing source generators
 dotnet add package MavFiFoundation.SourceGenerators.Testing.XUnit
 ```
 
-This package builds on MavFiFoundation.SourceGenerators.Testing. See the [package documentation](https://github.com/MavFi-Foundation/source-generators/blob/main/docs-src/docs/packages/MavFiFoundation.SourceGenerators.Testing.XUnit.md) for details.
+This package builds on MavFiFoundation.SourceGenerators.Testing. See the [package documentation](https://github.com/MavFi-Foundation/source-generators/blob/main/docs/docs/packages/MavFiFoundation.SourceGenerators.Testing.XUnit.md) for details.

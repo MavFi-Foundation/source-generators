@@ -6,4 +6,4 @@ Core components for building configurable Roslyn incremental source generators, 
 dotnet add package MavFiFoundation.SourceGenerators
 ```
 
-For a ready-to-use generator and code fix, use [MavFiFoundation.SourceGenerators.MFFImplementations](https://www.nuget.org/packages/MavFiFoundation.SourceGenerators.MFFImplementations) instead. See the [package documentation](https://github.com/MavFi-Foundation/source-generators/blob/main/docs-src/docs/packages/MavFiFoundation.SourceGenerators.md) for the component overview.
+For a ready-to-use generator and code fix, use [MavFiFoundation.SourceGenerators.MFFImplementations](https://www.nuget.org/packages/MavFiFoundation.SourceGenerators.MFFImplementations) instead. See the [package documentation](https://github.com/MavFi-Foundation/source-generators/blob/main/docs/docs/packages/MavFiFoundation.SourceGenerators.md) for the component overview.

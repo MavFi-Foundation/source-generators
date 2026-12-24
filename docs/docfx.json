@@ -1,0 +1,65 @@
+{
+  "metadata": [
+    {
+      "src": [
+        {
+          "src": "../src",
+          "files": [
+            "**/*.csproj"
+          ],
+          "exclude": [
+            "Tests/**"
+          ]
+        }
+      ],
+      "dest": "api",
+      "properties": {
+        "TargetFramework": "netstandard2.0"
+      }
+    }
+  ],
+  "build": {
+    "content": [
+      {
+        "files": [
+          "**/*.{md,yml}"
+        ],
+        "exclude": [
+          "docs-site/**"
+        ]
+      }
+    ],
+    "resource": [
+      {
+        "files": [
+          "images/**"
+        ]
+      }
+    ],
+    "fileMetadata": {
+      "pdf": {
+        "api/toc.yml": true
+      },
+      "pdfFileName": {
+        "api/toc.yml": "MFFSourceGenerators-API.pdf"
+      }
+    },
+    "output": "../_site",
+    "template": [
+      "default",
+      "modern",
+      "./mff-template"
+    ],
+    "globalMetadata": {
+      "_appName": "Source Generators",
+      "_appTitle": "Source Generators | MavFi Foundation",
+      "_appFaviconPath": "./images/appFavicon.svg",
+      "_appLogoPath": "./images/appLogo.svg",
+      "_gitContribute": {
+        "branch": "main"
+      },
+      "_appFooter": "@ 2025 MavFi Foundation",
+      "_enableSearch": true
+    }
+  }
+}

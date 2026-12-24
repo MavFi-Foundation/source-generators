@@ -213,8 +213,7 @@ PublishScripts/
 *.snupkg
 # The packages folder can be ignored because of Package Restore
 **/[Pp]ackages/*
-!docs-src/docs/packages/*.md
-!docs/docs/packages/*.html
+!docs/docs/packages/*.md
 # except build/, which is used as an MSBuild target.
 !**/[Pp]ackages/build/
 # Uncomment if necessary however generally it will be regenerated when needed
@@ -222,6 +221,9 @@ PublishScripts/
 # NuGet v3's project.json files produces more ignorable files
 *.nuget.props
 *.nuget.targets
+
+# Generated DocFX site
+/_site/
 
 # Microsoft Azure Build Output
 csx/
