@@ -14,4 +14,4 @@ For file-based triggers, include the configuration files as compiler additional 
 </ItemGroup>
 ```
 
-See the [package documentation](https://github.com/MavFi-Foundation/source-generators/blob/main/docs-src/docs/packages/MavFiFoundation.SourceGenerators.MFFImplementations.md) for an example and links to the available components.
+See the [package documentation](https://github.com/MavFi-Foundation/source-generators/blob/main/docs/docs/packages/MavFiFoundation.SourceGenerators.MFFImplementations.md) for an example and links to the available components.

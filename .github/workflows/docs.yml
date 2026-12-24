@@ -1,0 +1,66 @@
+name: Documentation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install DocFX and its PDF browser
+        run: |
+          dotnet tool install --global docfx --version 2.82.0
+          node "$HOME/.dotnet/tools/.store/docfx/2.82.0/docfx/2.82.0/tools/net11.0/any/.playwright/package/cli.js" install --with-deps --only-shell chromium
+      - name: Build documentation
+        run: |
+          docfx metadata docs/docfx.json
+          docfx build docs/docfx.json
+          docfx pdf docs/docfx.json
+      - name: Verify site contents
+        run: |
+          test -s _site/index.html
+          test -s _site/docs/getting-started.html
+          test -s _site/api/MavFiFoundation.SourceGenerators.html
+          test -s _site/images/generator-pipeline.svg
+          test -s _site/api/MFFSourceGenerators-API.pdf
+          test -s _site/docs/MFFSourceGenerators-Docs.pdf
+          for source in docs/docs/packages/*.md; do
+            name="$(basename "$source" .md)"
+            test -s "_site/docs/packages/$name.html"
+          done
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
