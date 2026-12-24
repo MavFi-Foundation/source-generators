@@ -93,8 +93,27 @@
         <article data-uid="">
 <h1 id="mffyamlgeneratortrigger">MFFYamlGeneratorTrigger</h1>
 
-<p>Uses a yaml file with a CodeGen.yaml or CodeGen.yml extension to trigger source generation. The yaml file includes a serialized instance of <a href="../../api/MavFiFoundation.SourceGenerators.Models.MFFGeneratorInfoModel.html">MFFGeneratorInfoModel</a> that contains the configuration in information needed by the source generator.</p>
-<p>The <a href="../../api/MavFiFoundation.SourceGenerators.GeneratorTriggers.MFFYamlGeneratorTrigger.html">API</a> documentation contains <a href="../../api/MavFiFoundation.SourceGenerators.GeneratorTriggers.MFFYamlGeneratorTrigger.html#MavFiFoundation_SourceGenerators_GeneratorTriggers_MFFYamlGeneratorTrigger_examples">examples</a>.</p>
+<p><code>MFFYamlGeneratorTrigger</code> reads generator configuration from additional files whose names end in <code>.CodeGen.yml</code> or <code>.CodeGen.yaml</code>. The YAML describes an <a href="../../api/MavFiFoundation.SourceGenerators.Models.MFFGeneratorInfoModel.html">MFFGeneratorInfoModel</a>.</p>
+<p>YAML is the recommended trigger for most configurations: block scalars keep multiline templates readable and generally require less escaping than JSON or inline attribute configuration.</p>
+<h2 id="example">Example</h2>
+<p>Using the marker attribute and <code>Widget</code> type from <a href="../getting-started.html">Getting Started</a>, create <code>Example.CodeGen.yml</code>:</p>
+<pre><code class="lang-yaml">srcLocatorType: MFFAttributeTypeLocator
+srcLocatorInfo: Example.GenerateExampleAttribute
+srcOutputInfos:
+  - fileNameBuilderInfo: 'Generated{{ srcType.Name }}.g.cs'
+    sourceBuilderType: MFFLiquidBuilder
+    sourceBuilderInfo: |-
+      public partial class Generated{{ srcType.Name }}
+      {
+      }
+</code></pre>
+<p>Include the file in the consuming <code>.csproj</code>:</p>
+<pre><code class="lang-xml">&lt;ItemGroup&gt;
+  &lt;AdditionalFiles Include=&quot;Example.CodeGen.yml&quot; /&gt;
+&lt;/ItemGroup&gt;
+</code></pre>
+<p>When the generator loads successfully, <code>Widget</code> produces <code>GeneratedWidget.g.cs</code>. <code>srcOutputInfos</code> configures output per matched type; <code>genOutputInfos</code> configures output for the selected types together. See <a href="../builders/liquid-builder.html">builders</a> for both forms.</p>
+<p>The <a href="json-generator-trigger.html">JSON</a> and <a href="xml-generator-trigger.html">XML</a> triggers provide equivalent file-based entry points. See the <a href="../../api/MavFiFoundation.SourceGenerators.GeneratorTriggers.MFFYamlGeneratorTrigger.html">API reference</a> for details.</p>
 
 </article>
 

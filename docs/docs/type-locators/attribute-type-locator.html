@@ -93,8 +93,23 @@
         <article data-uid="">
 <h1 id="mffattributetypelocator">MFFAttributeTypeLocator</h1>
 
-<p>Used to locate types by an attribute added to the type. The attribute to use is specified as a string in the <a href="../../api/MavFiFoundation.SourceGenerators.Models.MFFGeneratorInfoModel.html#MavFiFoundation_SourceGenerators_Models_MFFGeneratorInfoModel_SrcLocatorType">MFFGeneratorInfoModel.SrcLocatorType</a> property provided to the generator trigger.</p>
-<p>For additional information, see the <a href="../../api/MavFiFoundation.SourceGenerators.TypeLocators.MFFAttributeTypeLocator.html">API</a> documentation.</p>
+<p><code>MFFAttributeTypeLocator</code> selects types that have a specified attribute. Set <code>srcLocatorType</code> to the locator name and <code>srcLocatorInfo</code> to the attribute's fully qualified name, including the <code>Attribute</code> suffix.</p>
+<h2 id="example">Example</h2>
+<p>With the <code>Example.GenerateExampleAttribute</code> and <code>Widget</code> type from <a href="../getting-started.html">Getting Started</a>, this YAML configuration selects <code>Widget</code>:</p>
+<pre><code class="lang-yaml">srcLocatorType: MFFAttributeTypeLocator
+srcLocatorInfo: Example.GenerateExampleAttribute
+srcOutputInfos:
+  - fileNameBuilderInfo: 'Generated{{ srcType.Name }}.g.cs'
+    sourceBuilderType: MFFLiquidBuilder
+    sourceBuilderInfo: 'public partial class Generated{{ srcType.Name }} { }'
+</code></pre>
+<p>This is a complete file-based configuration; use a <code>.CodeGen.yml</code> file and include it as an additional file as shown in <a href="../getting-started.html">Getting Started</a>. Matching compares the configured name with the attribute name recorded for each type.</p>
+<h2 id="search-options">Search options</h2>
+<p>By default, the locator searches types in the project being compiled. To specify search options, supply a <strong>JSON string</strong> representing <a href="../../api/MavFiFoundation.SourceGenerators.Models.MFFAttributeTypeLocatorInfo.html">MFFAttributeTypeLocatorInfo</a> as <code>srcLocatorInfo</code>, even in a YAML trigger:</p>
+<pre><code class="lang-yaml">srcLocatorInfo: '{&quot;Attribute2Find&quot;:&quot;Example.GenerateExampleAttribute&quot;,&quot;Types2Exclude&quot;:[&quot;Example.HiddenWidget&quot;]}'
+</code></pre>
+<p><code>Assemblies2Search</code> lists referenced assembly names to include, <code>Types2Exclude</code> lists fully qualified type names to omit, and <code>NoSearchProjectTypes</code> excludes the compiling project's types when set to <code>true</code>. These options also apply to the <a href="dynamic-linq-type-locator.html">Dynamic LINQ locator</a>.</p>
+<p>See the <a href="../../api/MavFiFoundation.SourceGenerators.TypeLocators.MFFAttributeTypeLocator.html">API reference</a>.</p>
 
 </article>
 

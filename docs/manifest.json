@@ -12,96 +12,6 @@
       }
     },
     {
-      "type": "Conceptual",
-      "source_relative_path": "../src/MavFiFoundation.SourceGenerators.CodeFixes/README.md",
-      "output": {
-        ".html": {
-          "relative_path": "docs/packages/MavFiFoundation.SourceGenerators.CodeFixes/README.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "../src/MavFiFoundation.SourceGenerators.Extras/README.md",
-      "output": {
-        ".html": {
-          "relative_path": "docs/packages/MavFiFoundation.SourceGenerators.Extras/README.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "../src/MavFiFoundation.SourceGenerators.MFFCodeFix/README.md",
-      "output": {
-        ".html": {
-          "relative_path": "docs/packages/MavFiFoundation.SourceGenerators.MFFCodeFix/README.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "../src/MavFiFoundation.SourceGenerators.MFFImplementations/README.md",
-      "output": {
-        ".html": {
-          "relative_path": "docs/packages/MavFiFoundation.SourceGenerators.MFFImplementations/README.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "../src/MavFiFoundation.SourceGenerators.MFFSourceGenerator/README.md",
-      "output": {
-        ".html": {
-          "relative_path": "docs/packages/MavFiFoundation.SourceGenerators.MFFSourceGenerator/README.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "../src/MavFiFoundation.SourceGenerators.Shared/README.md",
-      "output": {
-        ".html": {
-          "relative_path": "docs/packages/MavFiFoundation.SourceGenerators.Shared/README.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "../src/MavFiFoundation.SourceGenerators.Testing.XUnit/README.md",
-      "output": {
-        ".html": {
-          "relative_path": "docs/packages/MavFiFoundation.SourceGenerators.Testing.XUnit/README.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "../src/MavFiFoundation.SourceGenerators.Testing/README.md",
-      "output": {
-        ".html": {
-          "relative_path": "docs/packages/MavFiFoundation.SourceGenerators.Testing/README.html"
-        }
-      },
-      "version": ""
-    },
-    {
-      "type": "Conceptual",
-      "source_relative_path": "../src/MavFiFoundation.SourceGenerators/README.md",
-      "output": {
-        ".html": {
-          "relative_path": "docs/packages/MavFiFoundation.SourceGenerators/README.html"
-        }
-      },
-      "version": ""
-    },
-    {
       "type": "ManagedReference",
       "source_relative_path": "api/MavFiFoundation.SourceGenerators.Builders.IMFFBuilder.yml",
       "output": {
@@ -1913,6 +1823,26 @@
     },
     {
       "type": "Conceptual",
+      "source_relative_path": "docs/configuration-reference.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/configuration-reference.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/development-status.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/development-status.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
       "source_relative_path": "docs/generator-triggers/attribute-generator-trigger.md",
       "output": {
         ".html": {
@@ -1980,6 +1910,86 @@
       "output": {
         ".html": {
           "relative_path": "docs/introduction.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/packages/MavFiFoundation.SourceGenerators.CodeFixes.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/packages/MavFiFoundation.SourceGenerators.CodeFixes.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/packages/MavFiFoundation.SourceGenerators.Extras.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/packages/MavFiFoundation.SourceGenerators.Extras.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/packages/MavFiFoundation.SourceGenerators.MFFImplementations.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/packages/MavFiFoundation.SourceGenerators.MFFImplementations.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/packages/MavFiFoundation.SourceGenerators.Shared.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/packages/MavFiFoundation.SourceGenerators.Shared.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/packages/MavFiFoundation.SourceGenerators.Testing.XUnit.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/packages/MavFiFoundation.SourceGenerators.Testing.XUnit.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/packages/MavFiFoundation.SourceGenerators.Testing.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/packages/MavFiFoundation.SourceGenerators.Testing.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/packages/MavFiFoundation.SourceGenerators.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/packages/MavFiFoundation.SourceGenerators.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "docs/template-reference.md",
+      "output": {
+        ".html": {
+          "relative_path": "docs/template-reference.html"
         }
       },
       "version": ""
@@ -2066,6 +2076,26 @@
       "output": {
         "resource": {
           "relative_path": "images/appLogo.svg"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/generator-pipeline.svg",
+      "output": {
+        "resource": {
+          "relative_path": "images/generator-pipeline.svg"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/package-guide.svg",
+      "output": {
+        "resource": {
+          "relative_path": "images/package-guide.svg"
         }
       },
       "version": ""

@@ -3,24 +3,32 @@ pdfFileName: "MFFSourceGenerators-Docs.pdf"
 items:
 - name: Introduction
   href: introduction.md
+- name: Development Status
+  href: development-status.md
 - name: Getting Started
   href: getting-started.md
+- name: Reference
+  items:
+  - name: Configuration
+    href: configuration-reference.md
+  - name: Templates
+    href: template-reference.md
 - name: Packages
   items:
   - name: MavFiFoundation.SourceGenerators
-    href: ../../src/MavFiFoundation.SourceGenerators/README.md
+    href: packages/MavFiFoundation.SourceGenerators.md
   - name: MavFiFoundation.SourceGenerators.CodeFixes
-    href: ../../src/MavFiFoundation.SourceGenerators.CodeFixes/README.md
+    href: packages/MavFiFoundation.SourceGenerators.CodeFixes.md
   - name: MavFiFoundation.SourceGenerators.MFFImplementations
-    href: ../../src/MavFiFoundation.SourceGenerators.MFFImplementations/README.md
+    href: packages/MavFiFoundation.SourceGenerators.MFFImplementations.md
   - name: MavFiFoundation.SourceGenerators.Shared
-    href: ../../src/MavFiFoundation.SourceGenerators.Shared/README.md
+    href: packages/MavFiFoundation.SourceGenerators.Shared.md
   - name: MavFiFoundation.SourceGenerators.Extras
-    href: ../../src/MavFiFoundation.SourceGenerators.Extras/README.md
+    href: packages/MavFiFoundation.SourceGenerators.Extras.md
   - name: MavFiFoundation.SourceGenerators.Testing
-    href: ../../src/MavFiFoundation.SourceGenerators.Testing/README.md
+    href: packages/MavFiFoundation.SourceGenerators.Testing.md
   - name: MavFiFoundation.SourceGenerators.Testing.XUnit
-    href: ../../src/MavFiFoundation.SourceGenerators.Testing.XUnit/README.md
+    href: packages/MavFiFoundation.SourceGenerators.Testing.XUnit.md
 - name: Components
   items:
     - name: Generator Triggers

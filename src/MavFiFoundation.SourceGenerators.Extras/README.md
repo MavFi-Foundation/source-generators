@@ -1,3 +1,9 @@
 # MavFiFoundation.SourceGenerators.Extras
 
-Contains classes that may be useful to the target project, automated tests, and other tools, but rely on a concrete MavFiFoundation.SourceGenerator implementation to build.
+Additional generated helpers for target projects, tests, and tools. These helpers depend on a concrete MavFi Foundation source generator implementation to build.
+
+```shell
+dotnet add package MavFiFoundation.SourceGenerators.Extras
+```
+
+See the [package documentation](https://github.com/MavFi-Foundation/source-generators/blob/main/docs-src/docs/packages/MavFiFoundation.SourceGenerators.Extras.md) for details.

@@ -93,8 +93,28 @@
         <article data-uid="">
 <h1 id="mffjsongeneratortrigger">MFFJsonGeneratorTrigger</h1>
 
-<p>Uses a json file with a CodeGen.json extension to trigger source generation. The json file includes a serialized instance of <a href="../../api/MavFiFoundation.SourceGenerators.Models.MFFGeneratorInfoModel.html">MFFGeneratorInfoModel</a> that contains the configuration in information needed by the source generator.</p>
-<p>The <a href="../../api/MavFiFoundation.SourceGenerators.GeneratorTriggers.MFFJsonGeneratorTrigger.html">API</a> documentation contains <a href="../../api/MavFiFoundation.SourceGenerators.GeneratorTriggers.MFFJsonGeneratorTrigger.html#MavFiFoundation_SourceGenerators_GeneratorTriggers_MFFJsonGeneratorTrigger_examples">examples</a>.</p>
+<p><code>MFFJsonGeneratorTrigger</code> reads generator configuration from additional files whose names end in <code>.CodeGen.json</code>. The JSON describes an <a href="../../api/MavFiFoundation.SourceGenerators.Models.MFFGeneratorInfoModel.html">MFFGeneratorInfoModel</a>.</p>
+<h2 id="example">Example</h2>
+<p>Using the marker attribute and <code>Widget</code> type from <a href="../getting-started.html">Getting Started</a>, create <code>Example.CodeGen.json</code>:</p>
+<pre><code class="lang-json">{
+  &quot;srcLocatorType&quot;: &quot;MFFAttributeTypeLocator&quot;,
+  &quot;srcLocatorInfo&quot;: &quot;Example.GenerateExampleAttribute&quot;,
+  &quot;srcOutputInfos&quot;: [
+    {
+      &quot;fileNameBuilderInfo&quot;: &quot;Generated{{ srcType.Name }}.g.cs&quot;,
+      &quot;sourceBuilderType&quot;: &quot;MFFScribanBuilder&quot;,
+      &quot;sourceBuilderInfo&quot;: &quot;public partial class Generated{{ srcType.Name }}\n{\n}&quot;
+    }
+  ]
+}
+</code></pre>
+<p>Include the file in the consuming <code>.csproj</code>:</p>
+<pre><code class="lang-xml">&lt;ItemGroup&gt;
+  &lt;AdditionalFiles Include=&quot;Example.CodeGen.json&quot; /&gt;
+&lt;/ItemGroup&gt;
+</code></pre>
+<p>When the generator loads successfully, <code>Widget</code> produces <code>GeneratedWidget.g.cs</code>. <code>srcOutputInfos</code> configures output per matched type; <code>genOutputInfos</code> configures output for the selected types together. See <a href="../builders/scriban-builder.html">builders</a> for both forms.</p>
+<p>The <a href="yaml-generator-trigger.html">YAML</a> and <a href="xml-generator-trigger.html">XML</a> triggers provide equivalent file-based entry points. See the <a href="../../api/MavFiFoundation.SourceGenerators.GeneratorTriggers.MFFJsonGeneratorTrigger.html">API reference</a> for details.</p>
 
 </article>
 

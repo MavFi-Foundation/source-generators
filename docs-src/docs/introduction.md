@@ -1,104 +1,50 @@
 # Introduction
 
-An extendable source generator that builds on [Roslyn's](https://github.com/dotnet/roslyn/blob/main/docs/wiki/Roslyn-Overview.md) support for [incremental generators](https://github.com/dotnet/roslyn/blob/main/docs/features/incremental-generators.md).
+MavFiFoundation.SourceGenerators is an extensible, template-based source generation framework built on [Roslyn incremental generators](https://github.com/dotnet/roslyn/blob/main/docs/features/incremental-generators.md). It uses information about types in a C# project to generate additional C# source during compilation.
 
-![MavFi Foundation — SourceGenerators](../images/SourceGenerators.png)
+> [!IMPORTANT]
+> This project is in development and is not production ready. See [Development Status](development-status.md) for verified environments and known limitations.
 
-## Basic functionality
+The ready-to-use implementation includes a generator, a configuration analyzer, and a code fix. It supports attribute and file-based configuration, several ways to select types, and Scriban and Liquid templates. Generator authors can also use the underlying components to build their own implementation.
 
-Source generation can be triggered by specifying configuration information using:
+## How generation works
 
-- Type Attributes
-- Yaml Files
-- Json Files
-- XML Files
+![Generation pipeline: a trigger provides configuration, a type locator selects types, and a builder renders generated C# source.](../images/generator-pipeline.svg)
 
-The following template languages can be used to specify generated source code:
+1. A **generator trigger** supplies configuration from an attribute or a file.
+2. A **type locator** selects the source types to use.
+3. A **builder** renders source and file names using a template.
+4. The resulting source is added to the compilation.
 
-- [Scriban](https://github.com/scriban/scriban/blob/master/doc/language.md)
-- [Liquid](https://shopify.github.io/liquid/) (via Scriban's [Liquid support](https://github.com/scriban/scriban/blob/master/doc/liquid-support.md))
+Configuration can describe output for each selected type (`srcOutputInfos`) or output for the selected types as a group (`genOutputInfos`). See [Getting Started](getting-started.md) for a complete per-type example.
 
-## Basic usage
+## Generator triggers
 
-Adding the following trigger file would generate an EF Core `DbContext` for all classes in the project that include an attribute named `DbEntity`.
+Triggers determine where configuration comes from:
 
-### Trigger file (`ExampleContext.CodeGen.yml`)
+The [YAML trigger](generator-triggers/yaml-generator-trigger.md) is the recommended starting point: YAML block scalars make multiline templates easier to read and generally require less escaping than JSON or inline attribute configuration. Choose another trigger when it better fits your project.
 
-```yaml
-srcLocatorType: MFFAttributeTypeLocator
-srcLocatorInfo: Example.Data.DbEntityAttribute
-genOutputInfos:
-  - fileNameBuilderInfo: 'ExampleDbContext.g.cs'
-    sourceBuilderType: MFFScribanBuilder
-    sourceBuilderInfo: |-
-      #nullable enable
+- [Attribute trigger](generator-triggers/attribute-generator-trigger.md): configure generation on a type.
+- [YAML trigger](generator-triggers/yaml-generator-trigger.md): use a `.CodeGen.yml` or `.CodeGen.yaml` file.
+- [JSON trigger](generator-triggers/json-generator-trigger.md): use a `.CodeGen.json` file.
+- [XML trigger](generator-triggers/xml-generator-trigger.md): use a `.CodeGen.xml` file.
 
-      using Microsoft.EntityFrameworkCore;
+File-based configuration must be supplied to the compiler as an additional file.
 
-      namespace Example.Data
+## Type locators
 
-      public partial class ExampleContext : DbContext
-      {
-        public ExampleContext(DbContextOptions<ExampleContext> options) : base(options)
-        {
-        }
+Type locators choose which types are passed to builders:
 
-      {{- for srcType in srcTypes }}
-        public DbSet<{{ srcType.Name }}> {{ srcType.Name }}s { get; set; }
+- [Attribute type locator](type-locators/attribute-type-locator.md): select types by attribute.
+- [Dynamic LINQ type locator](type-locators/dynamic-linq-type-locator.md): select types using a [Dynamic LINQ](https://dynamic-linq.net/overview) query.
+- [Included type locator](type-locators/included-type-locator.md): use the type supplied by the trigger.
 
-      {{- end }}
-      }
+## Builders
 
-```
+Builders render source and file names from templates. The built-in options are the [Scriban builder](builders/scriban-builder.md) and the [Liquid builder](builders/liquid-builder.md).
 
-### Generated file (`ExampleDbContext.g.cs`)
+## Choose a package
 
-```cs
-#nullable enable
+Start with [MFFImplementations](packages/MavFiFoundation.SourceGenerators.MFFImplementations.md) for the ready-to-use generator. Use [SourceGenerators](packages/MavFiFoundation.SourceGenerators.md) and [CodeFixes](packages/MavFiFoundation.SourceGenerators.CodeFixes.md) to create or extend implementations; [Shared](packages/MavFiFoundation.SourceGenerators.Shared.md) provides common attributes and models. The [Testing](packages/MavFiFoundation.SourceGenerators.Testing.md) and [Testing.XUnit](packages/MavFiFoundation.SourceGenerators.Testing.XUnit.md) packages provide test helpers.
 
-using Microsoft.EntityFrameworkCore;
-
-namespace Example.Data
-
-public partial class ExampleContext : DbContext
-{
-    public ExampleContext(DbContextOptions<ExampleContext> options) : base(options)
-    {
-
-    }
-
-    public DbSet<Example> Examples { get; set; }
-
-    public DbSet<AdditionalExample> AdditionalExamples { get; set; }
-
-}
-
-```
-
-## Main Source Generator Components
-
-Source generation involves three main components: [Generator Triggers](#generator-triggers), [Type Locators](#type-locators), and [Builders](#builders). Source generation begins with and is configured using generator triggers. Once source generation has been triggered by a generator trigger, control is passed to type locators that are used to locate the types that will be passed to builders. The builders will then create the source code. 
-
-### Generator Triggers
-
-Generator triggers are the starting point for source generation and are where the configuration is defined for code to be generated. Regardless of the specific generator trigger that is used, the supplied configuration information is used to create a [MFFGeneratorInfoModel](../api/MavFiFoundation.SourceGenerators.Models.MFFGeneratorInfoModel.yml). How this information is specified in depending on the specific generator trigger that is being used. The following generator triggers are included:
-
-- [MFFAttributeGeneratorTrigger](generator-triggers/attribute-generator-trigger.md) - Use an attribute on a type to trigger source generation.
-- [MFFYamlGeneratorTrigger](generator-triggers/yaml-generator-trigger.md) - Use a yaml file with a CodeGen.yml or CodeGen.yaml extension to trigger source generation.
-- [MFFJsonGeneratorTrigger](generator-triggers/json-generator-trigger.md)- Use a json file with a CodeGen.json extension to trigger source generation.
-- [MFFXmlGeneratorTrigger](generator-triggers/xml-generator-trigger.md)- Use a xml file with a CodeGen.xml extension to trigger source generation.
-
-### Type Locators
-
-Type locators are used to locate the types that will be used to generate source from. The located types are passed to a builder that can use the various parts of existing types to create source code for new types. The type locator to use is specified in the [MFFGeneratorInfoModel.SrcLocatorType](../api/MavFiFoundation.SourceGenerators.Models.MFFGeneratorInfoModel.yml#MavFiFoundation_SourceGenerators_Models_MFFGeneratorInfoModel_SrcLocatorType) property. The configuration information used by the type locator is specified in the [MFFGeneratorInfoModel.SrcLocatorInfo](../api/MavFiFoundation.SourceGenerators.Models.MFFGeneratorInfoModel.yml#MavFiFoundation_SourceGenerators_Models_MFFGeneratorInfoModel_SrcLocatorInfo) property and varies depending on the specific type locator being used. The following type locators are included:
-
-- [MFFAttributeTypeLocator](type-locators/attribute-type-locator.md) - Use an attribute on a type to locate types.
-- [MFFDynamicLinqTypeLocator](type-locators/dynamic-linq-type-locator.md) - Use a [Dynamic LINQ](https://dynamic-linq.net/overview) query to locate types.
-- [MFFIncludedTypeLocator](type-locators/included-type-locator.md)- Use the type that was used by the generator trigger.
-
-### Builders
-
-Builder are used to generate the source. Builders are also used for generating the filename for the generated source. Configuration information for builders is supplied using [MFFBuilderModel](../api/MavFiFoundation.SourceGenerators.Models.MFFBuilderModel.yml). The builder to use for source generation is specified in the [MFFBuilderModel.SourceBuilderType](../api/MavFiFoundation.SourceGenerators.Models.MFFBuilderModel.yml#MavFiFoundation_SourceGenerators_Models_MFFBuilderModel_SourceBuilderType) property. The builder to use for filename generation is specified in the [MFFBuilderModel.FileNameBuilderType](../api/MavFiFoundation.SourceGenerators.Models.MFFBuilderModel.yml#MavFiFoundation_SourceGenerators_Models_MFFBuilderModel_FileNameBuilderType) property. The following builders are included:
-
-- [MFFScribanBuilder](builders/scriban-builder.md) - Use a [Scriban](https://github.com/scriban/scriban/blob/master/doc/language.md) template to build source.
-- [MFFLiquidBuilder](builders/liquid-builder.md) - Use a [Liquid](https://shopify.github.io/liquid/) template to build source.
+Continue with [Getting Started](getting-started.md), the [configuration](configuration-reference.md) and [template](template-reference.md) references, or the [API reference](../api/MavFiFoundation.SourceGenerators.yml).

@@ -93,8 +93,59 @@
         <article data-uid="">
 <h1 id="mffscribanbuilder">MFFScribanBuilder</h1>
 
-<p>Uses a <a href="https://github.com/scriban/scriban/blob/master/doc/language.md">Scriban</a> template to build the required output.</p>
-<p>For additional information, see the <a href="../../api/MavFiFoundation.SourceGenerators.Builders.MFFScribanBuilder.html">API</a> documentation.</p>
+<p><code>MFFScribanBuilder</code> renders generated source or file names using <a href="https://github.com/scriban/scriban/blob/master/doc/language.md">Scriban templates</a>. It is registered by the ready-to-use generator.</p>
+<h2 id="generate-a-file-per-type">Generate a file per type</h2>
+<p>The following YAML configuration uses the marker attribute from <a href="../getting-started.html">Getting Started</a>. Add the file as an <code>AdditionalFiles</code> item in the project.</p>
+<pre><code class="lang-yaml">srcLocatorType: MFFAttributeTypeLocator
+srcLocatorInfo: Example.GenerateExampleAttribute
+srcOutputInfos:
+  - fileNameBuilderInfo: 'Generated{{ srcType.Name }}.g.cs'
+    sourceBuilderType: MFFScribanBuilder
+    sourceBuilderInfo: |-
+      public partial class Generated{{ srcType.Name }}
+      {
+      }
+</code></pre>
+<p>For a matched <code>Widget</code> type, this produces <code>GeneratedWidget.g.cs</code> containing <code>GeneratedWidget</code>. Each <code>srcOutputInfos</code> entry is rendered once per selected type.</p>
+<h2 id="generate-one-file-for-the-selected-types">Generate one file for the selected types</h2>
+<p>Use <code>genOutputInfos</code> instead when one output should use the entire collection:</p>
+<pre><code class="lang-yaml">srcLocatorType: MFFAttributeTypeLocator
+srcLocatorInfo: Example.GenerateExampleAttribute
+srcOutputInfos: []
+genOutputInfos:
+  - fileNameBuilderInfo: 'GeneratedNames.g.cs'
+    sourceBuilderType: MFFScribanBuilder
+    sourceBuilderInfo: |-
+      public static class GeneratedNames
+      {
+      {{ for type in srcTypes }}
+          public const string {{ type.Name }} = &quot;{{ type.Name }}&quot;;
+      {{ end }}
+      }
+</code></pre>
+<p>Each <code>genOutputInfos</code> entry is rendered once with the selected collection, including when it is empty. Specify an empty <code>srcOutputInfos</code> list for a grouped-only configuration; omitting it can cause generation to fail in the current implementation.</p>
+<h2 id="template-context">Template context</h2>
+<table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Available variables</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>srcOutputInfos</code></td>
+<td><code>srcType</code>, <code>outputInfos</code></td>
+</tr>
+<tr>
+<td><code>genOutputInfos</code></td>
+<td><code>srcTypes</code>, <code>outputInfos</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>srcType</code> is an <a href="../../api/MavFiFoundation.SourceGenerators.Models.MFFTypeSymbolRecord.html">MFFTypeSymbolRecord</a>; <code>srcTypes</code> is a collection of those records. <code>outputInfos</code> contains the entry's additional output information. The same context is available when rendering the file name.</p>
+<p><code>sourceBuilderType</code> selects the source template language. <code>fileNameBuilderType</code> can independently select the file-name builder; when omitted, the ready-to-use generator defaults to Scriban. Give generated files unique names to avoid collisions.</p>
+<p>See the <a href="../../api/MavFiFoundation.SourceGenerators.Builders.MFFScribanBuilder.html">builder API</a> and <a href="liquid-builder.html">Liquid builder</a>.</p>
 
 </article>
 

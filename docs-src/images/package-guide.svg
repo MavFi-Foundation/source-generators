@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="title description">
+  <title id="title">Choose the right source generator package</title>
+  <desc id="description">Use MFFImplementations for a ready-to-use generator, SourceGenerators and CodeFixes to extend it, and Testing or Testing.XUnit to test. Shared provides common types and Extras adds generated helpers.</desc>
+  <rect width="1200" height="340" rx="18" fill="#f3f6fa"/>
+  <text x="40" y="46" fill="#172b4d" font-family="Arial, sans-serif" font-size="24" font-weight="700">Choose a package for your task</text>
+  <g font-family="Arial, sans-serif">
+    <rect x="40" y="70" width="350" height="164" rx="12" fill="#ffffff" stroke="#bfd3eb"/>
+    <rect x="40" y="70" width="350" height="8" rx="4" fill="#1769aa"/>
+    <text x="60" y="111" fill="#1769aa" font-size="16" font-weight="700">USE THE GENERATOR</text>
+    <text x="60" y="149" fill="#172b4d" font-size="21" font-weight="700">MFFImplementations</text>
+    <text x="60" y="181" fill="#455a70" font-size="16">Generator, analyzer, and code fix</text>
+    <text x="60" y="205" fill="#455a70" font-size="16">with the built-in plugins</text>
+    <rect x="425" y="70" width="350" height="164" rx="12" fill="#ffffff" stroke="#bfd3eb"/>
+    <rect x="425" y="70" width="350" height="8" rx="4" fill="#008579"/>
+    <text x="445" y="111" fill="#007267" font-size="16" font-weight="700">BUILD OR EXTEND</text>
+    <text x="445" y="149" fill="#172b4d" font-size="21" font-weight="700">SourceGenerators</text>
+    <text x="445" y="180" fill="#172b4d" font-size="21" font-weight="700">+ CodeFixes</text>
+    <text x="445" y="210" fill="#455a70" font-size="16">Generator and code-fix components</text>
+    <rect x="810" y="70" width="350" height="164" rx="12" fill="#ffffff" stroke="#bfd3eb"/>
+    <rect x="810" y="70" width="350" height="8" rx="4" fill="#7952a3"/>
+    <text x="830" y="111" fill="#6b438f" font-size="16" font-weight="700">TEST</text>
+    <text x="830" y="149" fill="#172b4d" font-size="21" font-weight="700">Testing</text>
+    <text x="830" y="180" fill="#172b4d" font-size="21" font-weight="700">+ Testing.XUnit</text>
+    <text x="830" y="210" fill="#455a70" font-size="16">Test helpers and xUnit test data</text>
+    <rect x="40" y="255" width="1120" height="52" rx="10" fill="#e1eaf4"/>
+    <text x="60" y="287" fill="#263e59" font-size="17"><tspan font-weight="700">Shared</tspan> provides common types <tspan fill="#8195aa"> | </tspan> <tspan font-weight="700">Extras</tspan> provides generated helpers</text>
+  </g>
+</svg>

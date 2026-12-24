@@ -93,8 +93,30 @@
         <article data-uid="">
 <h1 id="mffxmlgeneratortrigger">MFFXmlGeneratorTrigger</h1>
 
-<p>Uses an xml file with a CodeGen.xml extension to trigger source generation. The xml file includes a serialized instance of <a href="../../api/MavFiFoundation.SourceGenerators.Models.MFFGeneratorInfoModel.html">MFFGeneratorInfoModel</a> that contains the configuration in information needed by the source generator.</p>
-<p>The <a href="../../api/MavFiFoundation.SourceGenerators.GeneratorTriggers.MFFXmlGeneratorTrigger.html">API</a> documentation contains <a href="../../api/MavFiFoundation.SourceGenerators.GeneratorTriggers.MFFXmlGeneratorTrigger.html#MavFiFoundation_SourceGenerators_GeneratorTriggers_MFFXmlGeneratorTrigger_examples">examples</a>.</p>
+<p><code>MFFXmlGeneratorTrigger</code> reads generator configuration from additional files whose names end in <code>.CodeGen.xml</code>. The XML describes an <a href="../../api/MavFiFoundation.SourceGenerators.Models.MFFGeneratorInfoModel.html">MFFGeneratorInfoModel</a>.</p>
+<h2 id="example">Example</h2>
+<p>Using the marker attribute and <code>Widget</code> type from <a href="../getting-started.html">Getting Started</a>, create <code>Example.CodeGen.xml</code>:</p>
+<pre><code class="lang-xml">&lt;MFFGeneratorInfoModel&gt;
+  &lt;SrcLocatorType&gt;MFFAttributeTypeLocator&lt;/SrcLocatorType&gt;
+  &lt;SrcLocatorInfo type=&quot;System.String&quot;&gt;Example.GenerateExampleAttribute&lt;/SrcLocatorInfo&gt;
+  &lt;SrcOutputInfos&gt;
+    &lt;MFFBuilderModel&gt;
+      &lt;FileNameBuilderInfo&gt;Generated{{ srcType.Name }}.g.cs&lt;/FileNameBuilderInfo&gt;
+      &lt;SourceBuilderType&gt;MFFScribanBuilder&lt;/SourceBuilderType&gt;
+      &lt;SourceBuilderInfo type=&quot;System.String&quot;&gt;public partial class Generated{{ srcType.Name }}
+{
+}&lt;/SourceBuilderInfo&gt;
+    &lt;/MFFBuilderModel&gt;
+  &lt;/SrcOutputInfos&gt;
+&lt;/MFFGeneratorInfoModel&gt;
+</code></pre>
+<p>Include the file in the consuming <code>.csproj</code>:</p>
+<pre><code class="lang-xml">&lt;ItemGroup&gt;
+  &lt;AdditionalFiles Include=&quot;Example.CodeGen.xml&quot; /&gt;
+&lt;/ItemGroup&gt;
+</code></pre>
+<p>When the generator loads successfully, <code>Widget</code> produces <code>GeneratedWidget.g.cs</code>. <code>SrcOutputInfos</code> configures output per matched type; <code>GenOutputInfos</code> configures output for the selected types together. XML element names use the model's property names. See <a href="../builders/scriban-builder.html">builders</a> for both output forms.</p>
+<p>The <a href="yaml-generator-trigger.html">YAML</a> and <a href="json-generator-trigger.html">JSON</a> triggers provide equivalent file-based entry points. See the <a href="../../api/MavFiFoundation.SourceGenerators.GeneratorTriggers.MFFXmlGeneratorTrigger.html">API reference</a> for details.</p>
 
 </article>
 

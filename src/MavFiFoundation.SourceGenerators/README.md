@@ -1,7 +1,9 @@
 # MavFiFoundation.SourceGenerators
 
-Contains the core functionality for creating source generator implementations, source generator plugins, and analyzers to verify source generator configuration. 
+Core components for building configurable Roslyn incremental source generators, plugins, and configuration analyzers. The package includes generator triggers, type locators, resource loaders, and Scriban and Liquid builders.
 
-`* See` [`MavFiFoundation.SourceGenerators.MFFImplementations`](../MavFiFoundation.SourceGenerators.MFFImplementations/README.md) `for a ready-to-use concrete source generator implementation.`
+```shell
+dotnet add package MavFiFoundation.SourceGenerators
+```
 
-
+For a ready-to-use generator and code fix, use [MavFiFoundation.SourceGenerators.MFFImplementations](https://www.nuget.org/packages/MavFiFoundation.SourceGenerators.MFFImplementations) instead. See the [package documentation](https://github.com/MavFi-Foundation/source-generators/blob/main/docs-src/docs/packages/MavFiFoundation.SourceGenerators.md) for the component overview.

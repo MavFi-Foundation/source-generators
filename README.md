@@ -1,76 +1,93 @@
 # MavFiFoundation.SourceGenerators
 
-An extendable source generator that builds on [Roslyn's](https://github.com/dotnet/roslyn/blob/main/docs/wiki/Roslyn-Overview.md) support for [incremental generators](https://github.com/dotnet/roslyn/blob/main/docs/features/incremental-generators.md).
+Build C# source from your project's types using configurable, template-based [Roslyn incremental generators](https://github.com/dotnet/roslyn/blob/main/docs/features/incremental-generators.md). Use the ready-to-use generator or extend the underlying components to build your own.
 
-![MavFi Foundation — SourceGenerators](./docs/images/SourceGenerators.png)
+> This project is in development and is not production ready. See [Development Status](docs-src/docs/development-status.md) for known limitations.
 
-## Basic functionality
+## How it works
 
-Source generation can be triggered by specifying configuration information using:
+![Generation pipeline: a trigger provides configuration, a type locator selects types, and a builder renders generated C# source.](docs-src/images/generator-pipeline.svg)
 
-- Type Attributes
-- Yaml Files
-- Json Files
-- XML Files
+- **Triggers** supply configuration through an attribute or a YAML, JSON, or XML file.
+- **Type locators** select types, including by attribute or Dynamic LINQ query.
+- **Builders** render source and file names using [Scriban](https://github.com/scriban/scriban/blob/master/doc/language.md) or [Liquid](https://github.com/scriban/scriban/blob/master/doc/liquid-support.md) templates.
+- **Extensible components** let generator authors customize the generation pipeline. A configuration analyzer and code fix are included with the ready-to-use implementation.
 
-The following template languages can be used to specify generated source code:
+The [YAML trigger](docs-src/docs/generator-triggers/yaml-generator-trigger.md) is recommended for most configurations: multiline templates are easier to read and generally require less escaping.
 
-- [Scriban](https://github.com/scriban/scriban/blob/master/doc/language.md)
-- [Liquid](https://shopify.github.io/liquid/) (via Scriban's [Liquid support](https://github.com/scriban/scriban/blob/master/doc/liquid-support.md))
+## Quick start
 
-## Basic usage
+Install the ready-to-use generator in the C# project that will consume the generated code. The `--prerelease` option includes prerelease versions:
 
-Adding the following trigger file would generate an EF Core `DbContext` for all classes in the project that include an attribute named `DbEntity`.
+```shell
+dotnet add package MavFiFoundation.SourceGenerators.MFFImplementations --prerelease
+```
 
-### Trigger file (`ExampleContext.CodeGen.yml`)
+In the project file, include the configuration file as a compiler additional file:
+
+```xml
+<ItemGroup>
+  <AdditionalFiles Include="Example.CodeGen.yml" />
+</ItemGroup>
+```
+
+Add a marker attribute and apply it to a type:
+
+```csharp
+namespace Example;
+
+public sealed class GenerateExampleAttribute : System.Attribute { }
+
+[GenerateExample]
+public class Widget { }
+```
+
+Create `Example.CodeGen.yml` in the project directory:
 
 ```yaml
 srcLocatorType: MFFAttributeTypeLocator
-srcLocatorInfo: Example.Data.DbEntityAttribute
-genOutputInfos:
-  - fileNameBuilderInfo: 'ExampleDbContext.g.cs'
-    sourceBuilderType: MFFScribanBuilder
+srcLocatorInfo: Example.GenerateExampleAttribute
+srcOutputInfos:
+  - fileNameBuilderInfo: 'Generated{{ srcType.Name }}.g.cs'
+    sourceBuilderType: MFFLiquidBuilder
     sourceBuilderInfo: |-
-      #nullable enable
-
-      using Microsoft.EntityFrameworkCore;
-
-      namespace Example.Data
-
-      public partial class ExampleContext : DbContext
+      public partial class Generated{{ srcType.Name }}
       {
-        public ExampleContext(DbContextOptions<ExampleContext> options) : base(options)
-        {
-        }
-
-      {{- for srcType in srcTypes }}
-        public DbSet<{{ srcType.Name }}> {{ srcType.Name }}s { get; set; }
-
-      {{- end }}
       }
-
 ```
 
-### Generated file (`ExampleDbContext.g.cs`)
+Build the project. The generator selects `Widget` and produces `GeneratedWidget.g.cs`:
 
-```cs
-#nullable enable
-
-using Microsoft.EntityFrameworkCore;
-
-namespace Example.Data
-
-public partial class ExampleContext : DbContext
+```csharp
+public partial class GeneratedWidget
 {
-    public ExampleContext(DbContextOptions<ExampleContext> options) : base(options)
-    {
-
-    }
-
-    public DbSet<Example> Examples { get; set; }
-
-    public DbSet<AdditionalExample> AdditionalExamples { get; set; }
-
 }
-
 ```
+
+This example uses a YAML file and a Liquid template; see the [package guide](docs-src/docs/packages/MavFiFoundation.SourceGenerators.MFFImplementations.md) for other options.
+
+## Packages
+
+| Package | Purpose |
+| --- | --- |
+| [MFFImplementations](docs-src/docs/packages/MavFiFoundation.SourceGenerators.MFFImplementations.md) | Ready-to-use generator, analyzer, and code fix |
+| [SourceGenerators](docs-src/docs/packages/MavFiFoundation.SourceGenerators.md) | Core generator and plugin components |
+| [CodeFixes](docs-src/docs/packages/MavFiFoundation.SourceGenerators.CodeFixes.md) | Components for custom configuration code fixes |
+| [Shared](docs-src/docs/packages/MavFiFoundation.SourceGenerators.Shared.md) | Common attributes, models, and serializers |
+| [Extras](docs-src/docs/packages/MavFiFoundation.SourceGenerators.Extras.md) | Additional generated helpers |
+| [Testing](docs-src/docs/packages/MavFiFoundation.SourceGenerators.Testing.md) | Generator, analyzer, and code-fix test helpers |
+| [Testing.XUnit](docs-src/docs/packages/MavFiFoundation.SourceGenerators.Testing.XUnit.md) | xUnit-specific test data and serialization |
+
+All package names above use the `MavFiFoundation.SourceGenerators` prefix.
+
+## Learn more
+
+- [Introduction](docs-src/docs/introduction.md)
+- [Getting Started](docs-src/docs/getting-started.md)
+- [Configuration](docs-src/docs/configuration-reference.md) and [template](docs-src/docs/template-reference.md) references
+- [Generator triggers](docs-src/docs/generator-triggers/toc.yml), [type locators](docs-src/docs/type-locators/toc.yml), and [builders](docs-src/docs/builders/toc.yml)
+- [API reference](docs/api/MavFiFoundation.SourceGenerators.html)
+
+## License
+
+[GNU Lesser General Public License v3.0 or later](LICENSE).

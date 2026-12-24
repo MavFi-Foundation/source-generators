@@ -93,11 +93,23 @@
         <article data-uid="">
 <h1 id="mffdynamiclinqtypelocator">MFFDynamicLinqTypeLocator</h1>
 
-<p>Used to locate types using a <a href="https://dynamic-linq.net/overview">Dynamic LINQ</a> query. The where query to use can specified as a string in the <a href="../../api/MavFiFoundation.SourceGenerators.Models.MFFGeneratorInfoModel.html#MavFiFoundation_SourceGenerators_Models_MFFGeneratorInfoModel_SrcLocatorType">MFFGeneratorInfoModel.SrcLocatorType</a> property provided to the generator trigger or it may be provided in the <code>LinqWhere</code> property of a serialized instance of <a href="../../api/MavFiFoundation.SourceGenerators.Models.MFFDynamicLinqTypeLocatorInfo.html">MFFDynamicLinqTypeLocatorInfo</a>.</p>
-<p>For additional information, see the <a href="../../api/MavFiFoundation.SourceGenerators.TypeLocators.MFFDynamicLinqTypeLocator.html">API</a> documentation.</p>
-<ul>
-<li><a href="../../api/MavFiFoundation.SourceGenerators.TypeLocators.MFFDynamicLinqTypeLocator.html">MFFDynamicLinqTypeLocator</a>.</li>
-</ul>
+<p><code>MFFDynamicLinqTypeLocator</code> selects types using a <a href="https://dynamic-linq.net/overview">Dynamic LINQ</a> predicate over <a href="../../api/MavFiFoundation.SourceGenerators.Models.MFFTypeSymbolRecord.html">MFFTypeSymbolRecord</a> values. Set <code>srcLocatorType</code> to the locator name and <code>srcLocatorInfo</code> to the predicate.</p>
+<h2 id="example">Example</h2>
+<p>With the <code>Widget</code> type from <a href="../getting-started.html">Getting Started</a>, this YAML configuration selects types named <code>Widget</code>:</p>
+<pre><code class="lang-yaml">srcLocatorType: MFFDynamicLinqTypeLocator
+srcLocatorInfo: 'Name == &quot;Widget&quot;'
+srcOutputInfos:
+  - fileNameBuilderInfo: 'Generated{{ srcType.Name }}.g.cs'
+    sourceBuilderType: MFFLiquidBuilder
+    sourceBuilderInfo: 'public partial class Generated{{ srcType.Name }} { }'
+</code></pre>
+<p>Use a <code>.CodeGen.yml</code> file and include it as an additional file as shown in <a href="../getting-started.html">Getting Started</a>. <code>Name</code> is the simple type name; use properties such as <code>ContainingNamespace</code> or <code>FullyQualifiedName</code> to narrow the selection further.</p>
+<h2 id="search-options">Search options</h2>
+<p>By default, the locator searches types in the project being compiled. To specify options, supply a <strong>JSON string</strong> representing <a href="../../api/MavFiFoundation.SourceGenerators.Models.MFFDynamicLinqTypeLocatorInfo.html">MFFDynamicLinqTypeLocatorInfo</a> as <code>srcLocatorInfo</code>, even in a YAML trigger:</p>
+<pre><code class="lang-yaml">srcLocatorInfo: '{&quot;LinqWhere&quot;:&quot;Name == \&quot;Widget\&quot;&quot;,&quot;Types2Exclude&quot;:[&quot;Example.HiddenWidget&quot;]}'
+</code></pre>
+<p><code>Assemblies2Search</code> lists referenced assembly names to include, <code>Types2Exclude</code> lists fully qualified type names to omit, and <code>NoSearchProjectTypes</code> excludes the compiling project's types when set to <code>true</code>. The predicate is parsed and evaluated by Dynamic LINQ.</p>
+<p>See the <a href="../../api/MavFiFoundation.SourceGenerators.TypeLocators.MFFDynamicLinqTypeLocator.html">API reference</a>.</p>
 
 </article>
 

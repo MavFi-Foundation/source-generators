@@ -93,8 +93,31 @@
         <article data-uid="">
 <h1 id="mffattributegeneratortrigger">MFFAttributeGeneratorTrigger</h1>
 
-<p>Uses an attribute (<a href="../../api/MavFiFoundation.SourceGenerators.MFFGenerateSourceAttribute.html">MFFGenerateSourceAttribute</a> by default) added to a type to trigger source generation. Configuration information is specified using the constructor for the attribute.</p>
-<p>The <a href="../../api/MavFiFoundation.SourceGenerators.GeneratorTriggers.MFFAttributeGeneratorTrigger.html">API</a> documentation contains <a href="../../api/MavFiFoundation.SourceGenerators.GeneratorTriggers.MFFAttributeGeneratorTrigger.html#MavFiFoundation_SourceGenerators_GeneratorTriggers_MFFAttributeGeneratorTrigger_examples">examples</a>.</p>
+<p><code>MFFAttributeGeneratorTrigger</code> reads generator configuration from an attribute on a type in the project being compiled. The ready-to-use generator recognizes <a href="../../api/MavFiFoundation.SourceGenerators.MFFGenerateSourceAttribute.html">MFFGenerateSourceAttribute</a> by default.</p>
+<p>To use the attribute in project source, reference <a href="../packages/MavFiFoundation.SourceGenerators.Shared.html">MavFiFoundation.SourceGenerators.Shared</a>, as well as a generator implementation such as <a href="../packages/MavFiFoundation.SourceGenerators.MFFImplementations.html">MFFImplementations</a>.</p>
+<h2 id="example">Example</h2>
+<pre><code class="lang-csharp">using MavFiFoundation.SourceGenerators;
+
+[MFFGenerateSource(
+    &quot;MFFIncludedTypeLocator&quot;,
+    srcOutputInfo: &quot;&quot;&quot;
+    [
+      {
+        &quot;FileNameBuilderInfo&quot;: &quot;Generated{{ srcType.Name }}.g.cs&quot;,
+        &quot;SourceBuilderType&quot;: &quot;MFFScribanBuilder&quot;,
+        &quot;SourceBuilderInfo&quot;: &quot;public partial class Generated{{ srcType.Name }} { }&quot;
+      }
+    ]
+    &quot;&quot;&quot;)]
+public class Widget
+{
+}
+</code></pre>
+<p>The <a href="../type-locators/included-type-locator.html">included type locator</a> uses the decorated <code>Widget</code> type. When generation succeeds, the example produces <code>GeneratedWidget.g.cs</code> containing a <code>GeneratedWidget</code> class in the global namespace. The raw string literal requires C# 11 or later.</p>
+<h2 id="configuration">Configuration</h2>
+<p>The constructor accepts a locator name (<code>srcLocatorType</code>), optional locator information (<code>srcLocatorInfo</code>), and optional JSON arrays of builder configurations for <code>srcOutputInfo</code> and <code>genOutputInfo</code>. The former renders once per selected type; the latter renders once for the selected collection. The ready-to-use provider uses JSON to deserialize these arrays.</p>
+<p>If locator information is omitted or <code>useSymbolForLocatorInfo</code> is <code>true</code>, the trigger passes the decorated type as locator information. This is the intended input for <code>MFFIncludedTypeLocator</code>. For a locator that selects other types, supply the appropriate locator information instead.</p>
+<p>See the <a href="../../api/MavFiFoundation.SourceGenerators.GeneratorTriggers.MFFAttributeGeneratorTrigger.html">API reference</a> and <a href="../builders/scriban-builder.html">builders</a> for further details.</p>
 
 </article>
 

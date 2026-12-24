@@ -93,7 +93,86 @@
         <article data-uid="">
 <h1 id="getting-started">Getting Started</h1>
 
-<p>Coming soon!</p>
+<p>This walkthrough uses the ready-to-use generator to create a C# class for a type marked with an attribute. It uses a YAML configuration file and a Liquid template; no template code or generator implementation needs to be written in C#.</p>
+<p>The <a href="generator-triggers/yaml-generator-trigger.html">YAML trigger</a> is the recommended starting point because multiline templates are easier to write with less escaping.</p>
+<div class="IMPORTANT">
+<h5>Important</h5>
+<p>The project is not production ready. The locally available prerelease package did not load in one verification attempt; see <a href="development-status.html">Development Status</a> before trying the package-based walkthrough.</p>
+</div>
+<h2 id="prerequisites">Prerequisites</h2>
+<ul>
+<li>A .NET SDK and a C# project.</li>
+<li>Access to the <code>MavFiFoundation.SourceGenerators.MFFImplementations</code> NuGet package.</li>
+</ul>
+<p>To try the example in a new project:</p>
+<pre><code class="lang-shell">dotnet new console -n GeneratorExample
+cd GeneratorExample
+</code></pre>
+<h2 id="1-add-the-generator">1. Add the generator</h2>
+<p>From the project directory, add the ready-to-use package. The <code>--prerelease</code> option includes prerelease versions:</p>
+<pre><code class="lang-shell">dotnet add package MavFiFoundation.SourceGenerators.MFFImplementations --prerelease
+</code></pre>
+<p>This package supplies the generator, configuration analyzer, and code fix. See its <a href="packages/MavFiFoundation.SourceGenerators.MFFImplementations.html">package page</a> for more information.</p>
+<h2 id="2-add-a-type-to-find">2. Add a type to find</h2>
+<p>Create <code>Widget.cs</code>:</p>
+<pre><code class="lang-csharp">namespace Example;
+
+public sealed class GenerateExampleAttribute : System.Attribute { }
+
+[GenerateExample]
+public class Widget { }
+</code></pre>
+<p>The attribute is a marker for this example. The attribute type's fully qualified name will be used in the configuration.</p>
+<h2 id="3-configure-generation">3. Configure generation</h2>
+<p>Create <code>Example.CodeGen.yml</code> in the project directory:</p>
+<pre><code class="lang-yaml">srcLocatorType: MFFAttributeTypeLocator
+srcLocatorInfo: Example.GenerateExampleAttribute
+srcOutputInfos:
+  - fileNameBuilderInfo: 'Generated{{ srcType.Name }}.g.cs'
+    sourceBuilderType: MFFLiquidBuilder
+    sourceBuilderInfo: |-
+      public partial class Generated{{ srcType.Name }}
+      {
+      }
+</code></pre>
+<p>The attribute type locator finds types marked with <code>Example.GenerateExampleAttribute</code>. For each match, <code>srcOutputInfos</code> renders a file name and source using that type as <code>srcType</code>. For <code>Widget</code>, the templates produce <code>GeneratedWidget.g.cs</code> and a <code>GeneratedWidget</code> class. The example deliberately generates the class in the global namespace.</p>
+<p>Add the file to the project as an additional file so the compiler passes it to the generator:</p>
+<pre><code class="lang-xml">&lt;ItemGroup&gt;
+  &lt;AdditionalFiles Include=&quot;Example.CodeGen.yml&quot; /&gt;
+&lt;/ItemGroup&gt;
+</code></pre>
+<p>Add this item group inside the <code>&lt;Project&gt;</code> element of the <code>.csproj</code> file. The <code>.CodeGen.yml</code> suffix identifies the file as YAML generator configuration.</p>
+<h2 id="4-build-and-use-the-generated-type">4. Build and use the generated type</h2>
+<p>Replace <code>Program.cs</code> in the new console project with:</p>
+<pre><code class="lang-csharp">System.Console.WriteLine(typeof(GeneratedWidget).FullName);
+</code></pre>
+<p>Build and run:</p>
+<pre><code class="lang-shell">dotnet build
+dotnet run --no-build
+</code></pre>
+<p>When generation succeeds, the output is <code>GeneratedWidget</code>. The generated source is equivalent to:</p>
+<pre><code class="lang-csharp">public partial class GeneratedWidget
+{
+}
+</code></pre>
+<p>Generated source is added to the compilation in memory. To also write generated files to disk for inspection, add this property to the project and build again:</p>
+<pre><code class="lang-xml">&lt;PropertyGroup&gt;
+  &lt;EmitCompilerGeneratedFiles&gt;true&lt;/EmitCompilerGeneratedFiles&gt;
+&lt;/PropertyGroup&gt;
+</code></pre>
+<p>With the default output paths, look under <code>obj/Debug/&lt;target-framework&gt;/generated/</code> for <code>GeneratedWidget.g.cs</code>.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<ul>
+<li>If no source is generated, check the file suffix, the <code>AdditionalFiles</code> entry, and the attribute's fully qualified name.</li>
+<li>Check build output for generator or analyzer warnings, including <code>CS8032</code> and <code>CS8785</code>. A generator that cannot load or throws an exception may not produce source even if the build otherwise succeeds. Check that the package and its analyzer dependencies are available and compatible with the SDK.</li>
+<li>If the generated type cannot be found, confirm the template's namespace and the name produced by the file and source templates.</li>
+</ul>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li>Learn about the <a href="introduction.html">generation pipeline</a> and available packages.</li>
+<li>Use the <a href="configuration-reference.html">configuration</a> and <a href="template-reference.html">template</a> references for available fields and metadata.</li>
+<li>Explore <a href="generator-triggers/attribute-generator-trigger.html">generator triggers</a>, <a href="type-locators/attribute-type-locator.html">type locators</a>, and <a href="builders/liquid-builder.html">builders</a>.</li>
+</ul>
 
 </article>
 

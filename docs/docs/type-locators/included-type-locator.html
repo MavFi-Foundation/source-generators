@@ -93,8 +93,29 @@
         <article data-uid="">
 <h1 id="mffincludedtypelocator">MFFIncludedTypeLocator</h1>
 
-<p>Used when the type is included in the <a href="../../api/MavFiFoundation.SourceGenerators.Models.MFFGeneratorInfoModel.html#MavFiFoundation_SourceGenerators_Models_MFFGeneratorInfoModel_SrcLocatorType">MFFGeneratorInfoModel.SrcLocatorType</a> property by the generator trigger.</p>
-<p>For additional information, see the <a href="../../api/MavFiFoundation.SourceGenerators.TypeLocators.MFFIncludedTypeLocator.html">API</a> documentation.</p>
+<p><code>MFFIncludedTypeLocator</code> uses the type supplied by a generator trigger instead of searching for types. It is useful with the <a href="../generator-triggers/attribute-generator-trigger.html">attribute trigger</a>, which can pass the decorated type as locator information.</p>
+<h2 id="example">Example</h2>
+<p>Set the locator name to <code>MFFIncludedTypeLocator</code> and omit <code>srcLocatorInfo</code> in <code>MFFGenerateSourceAttribute</code>:</p>
+<pre><code class="lang-csharp">using MavFiFoundation.SourceGenerators;
+
+[MFFGenerateSource(
+    &quot;MFFIncludedTypeLocator&quot;,
+    srcOutputInfo: &quot;&quot;&quot;
+    [
+      {
+        &quot;FileNameBuilderInfo&quot;: &quot;Generated{{ srcType.Name }}.g.cs&quot;,
+        &quot;SourceBuilderType&quot;: &quot;MFFScribanBuilder&quot;,
+        &quot;SourceBuilderInfo&quot;: &quot;public partial class Generated{{ srcType.Name }} { }&quot;
+      }
+    ]
+    &quot;&quot;&quot;)]
+public class Widget
+{
+}
+</code></pre>
+<p>The attribute trigger supplies <code>Widget</code> to the locator. When generation succeeds, this configuration produces <code>GeneratedWidget.g.cs</code> containing <code>GeneratedWidget</code>. The raw string literal requires C# 11 or later; the project must also reference the <a href="../packages/MavFiFoundation.SourceGenerators.Shared.html">Shared package</a> for the attribute.</p>
+<p>The locator expects a type record supplied by the trigger, not a type-name string. A file-based trigger does not provide a decorated type; use the <a href="attribute-type-locator.html">attribute</a> or <a href="dynamic-linq-type-locator.html">Dynamic LINQ</a> locator to find types from file configuration.</p>
+<p>See the <a href="../../api/MavFiFoundation.SourceGenerators.TypeLocators.MFFIncludedTypeLocator.html">API reference</a>.</p>
 
 </article>
 
